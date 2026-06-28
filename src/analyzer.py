@@ -793,7 +793,7 @@ def get_current_year_films(data: dict) -> dict:
 
 # ── Watched: deeper insights ────────────────────────────────────────────────────
 
-def get_top_rated_directors(data: dict, n: int = 12, min_films: int = 4) -> list[dict]:
+def get_top_rated_directors(data: dict, min_films: int = 3) -> list[dict]:
     """
     Directors ranked by the user's own average rating for their films.
     Only directors with at least *min_films* entries are included.
@@ -834,7 +834,7 @@ def get_top_rated_directors(data: dict, n: int = 12, min_films: int = 4) -> list
         })
 
     result.sort(key=lambda x: (-(x["avg_rating"] or 0), -x["films"]))
-    return result[:n]
+    return result
 
 
 def get_low_popularity_watched(data: dict, n: int = 20) -> list[dict]:

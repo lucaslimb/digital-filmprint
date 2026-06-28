@@ -647,7 +647,9 @@ def _build_favorite_years_chart(fy: dict) -> str:
 def _build_top_rated_directors_table(directors: list) -> str:
     if not directors:
         return _no_data_msg()
-    rows = "".join(
+    # Pre-render first 12 rows for the initial state (min=3, all passed directors qualify)
+    initial = directors[:12]
+    initial_rows = "".join(
         f'<tr>'
         f'<td class="rank">#{i+1}</td>'
         f'<td class="film-name">{d["director"]}</td>'
@@ -658,14 +660,35 @@ def _build_top_rated_directors_table(directors: list) -> str:
         f'{"★" if d["avg_rating"] else ""}'
         f'</td>'
         f'</tr>'
-        for i, d in enumerate(directors)
+        for i, d in enumerate(initial)
     )
+    total = len(directors)
+    btn_hidden = ' style="display:none"' if total <= 12 else ''
+    dirs_json = _j(directors).replace('"', '&quot;')
     return f"""
-    <p class="section-sub">Ranked by your average rating (min. 4 films watched). TMDB-powered.</p>
-    <table class="data-table">
+    <p class="section-sub">Ranked by your average rating. TMDB-powered.</p>
+    <div class="trd-root" data-dirs="{dirs_json}" data-min="3" data-expanded="false">
+      <div class="trd-controls">
+        <label class="trd-label">Min. films watched:
+          <select class="trd-min-select" onchange="window.trdSetMin(this.closest('.trd-root'),+this.value)">
+            <option value="3" selected>3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+            <option value="9">9</option>
+            <option value="10">10</option>
+          </select>
+        </label>
+        <button class="trd-expand-btn"{btn_hidden}
+                onclick="window.trdToggleExpand(this.closest('.trd-root'))">Show all ({total}) &#9660;</button>
+      </div>
+      <table class="data-table">
         <thead><tr><th>#</th><th>Director</th><th>Films</th><th>Rated</th><th>Avg ★</th></tr></thead>
-        <tbody>{rows}</tbody>
-    </table>"""
+        <tbody>{initial_rows}</tbody>
+      </table>
+    </div>"""
 
 
 def _build_watched_low_popularity_table(films: list) -> str:
@@ -1317,6 +1340,45 @@ def generate_html(stats: dict) -> str:
   .data-table .num       {{ color: var(--accent); font-weight: 700; text-align: right; }}
   .data-table .rating-val {{ color: var(--gold); }}
 
+  /* ── Top-Rated Directors controls ── */
+  .trd-controls {{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }}
+  .trd-label {{
+    font-size: 0.82rem;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }}
+  .trd-min-select {{
+    font-size: 0.82rem;
+    padding: 3px 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #f5f7fa;
+    color: var(--text);
+    cursor: pointer;
+  }}
+  .trd-expand-btn {{
+    font-size: 0.8rem;
+    padding: 4px 12px;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--accent);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }}
+  .trd-expand-btn:hover {{
+    background: var(--accent);
+    color: #fff;
+  }}
+
   /* ── Directors / Genres / Actors ── */
   .genres-layout {{
     display: flex;
@@ -1762,6 +1824,47 @@ def generate_html(stats: dict) -> str:
     if (data.colors) chart.data.datasets[0].backgroundColor = data.colors;
     chart.update('none');
   }}
+
+  /* ── Top-Rated Directors: interactive min-films filter & expand ── */
+  window.trdRender = function(root) {{
+    var dirs     = JSON.parse(root.dataset.dirs);
+    var min      = +root.dataset.min;
+    var expanded = root.dataset.expanded === 'true';
+    var filtered = dirs.filter(function(d) {{ return d.films >= min; }});
+    var shown    = expanded ? filtered : filtered.slice(0, 12);
+    var tbody    = root.querySelector('tbody');
+    if (!tbody) return;
+    tbody.innerHTML = shown.map(function(d, i) {{
+      var avg = d.avg_rating ? d.avg_rating + '\u2605' : '\u2014';
+      return '<tr>' +
+        '<td class="rank">#' + (i + 1) + '</td>' +
+        '<td class="film-name">' + d.director + '</td>' +
+        '<td class="num">' + d.films + '</td>' +
+        '<td class="num">' + d.rated + '</td>' +
+        '<td class="num rating-val">' + avg + '</td>' +
+        '</tr>';
+    }}).join('');
+    var btn = root.querySelector('.trd-expand-btn');
+    if (btn) {{
+      if (filtered.length <= 12) {{
+        btn.style.display = 'none';
+      }} else {{
+        btn.style.display = '';
+        btn.innerHTML = expanded
+          ? 'Show less &#9650;'
+          : 'Show all (' + filtered.length + ') &#9660;';
+      }}
+    }}
+  }};
+  window.trdSetMin = function(root, min) {{
+    root.dataset.min = min;
+    root.dataset.expanded = 'false';
+    window.trdRender(root);
+  }};
+  window.trdToggleExpand = function(root) {{
+    root.dataset.expanded = root.dataset.expanded === 'true' ? 'false' : 'true';
+    window.trdRender(root);
+  }};
 
   /* ── Main filter function (exposed globally for onclick handlers) ── */
   window.setYearFilter = function(year, btn) {{
