@@ -1936,11 +1936,9 @@ def main() -> None:
     print(f"Loading CSV data from {zip_path.name}...")
     data = load_data(zip_path)
 
-    print("Computing stats...")
-    stats = get_all_stats(data)
-
-    print("Generating HTML...")
-    html = generate_html(stats)
+    from .filmprint import generate_journal
+    print("Building film journal...")
+    html = generate_journal(data)
 
     out = _root / "output" / "report.html"
     out.parent.mkdir(parents=True, exist_ok=True)

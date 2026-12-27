@@ -4,34 +4,36 @@ A Python tool that analyzes your [Letterboxd](https://letterboxd.com) data expor
 
 ## Features
 
-- Parses your Letterboxd export (watched history, ratings, watchlist)
-- Enriches data with metadata from [TMDB](https://www.themoviedb.org/) (directors, genres, cast, posters)
-- Generates a responsive HTML report with:
-  - Overall stats (total watched, average rating, total runtime)
-  - Ratings and activity charts
-  - Top directors, genres, and actors
-  - Top-rated films grid with posters
-  - Rewatch history
+- Generates a vertical, full-screen film journal from a Letterboxd export.
+- Opens with the user profile, favorite film posters, and viewing totals.
+- Filters chapters by all-time or individual diary years.
+- Explores release years, viewing habits, genres, directors, cast, countries and diary tags.
+- Switches graph groupings and displays quantity, quality, or both in combined or separate charts.
+- Uses TMDB metadata and images when available.
+
+Quality is the mean of available personal ratings on a five-star scale. Film
+categories count distinct watched films, while viewing habits and tags count
+diary entries. Quality rankings require at least three ratings. Posters and
+person images are loaded from TMDB when viewing the report and require an
+internet connection.
 
 ## Requirements
 
-- Python 3.10+
+- Python 3.13 (recommended)
 - Dependencies listed in `requirements.txt`
 
 ## Setup
 
 ```bash
-pip install -r requirements.txt
+python3.13 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
 
-Optionally, set a TMDB API key to enable enriched metadata (genres, cast, posters):
+Optionally, copy `.env.example` to `.env` in the project root and enter your TMDB API key to enable enriched metadata (genres, cast, posters).
 
-```bash
-# Windows
-set TMDB_API_KEY=your_api_key_here
-
-# Linux/macOS
-export TMDB_API_KEY=your_api_key_here
+```dotenv
+TMDB_API_KEY=your_api_key_here
 ```
 
 A free API key can be obtained at [themoviedb.org/settings/api](https://www.themoviedb.org/settings/api).
@@ -57,3 +59,9 @@ python main.py path/to/letterboxd-export.zip
 ## Caching
 
 TMDB responses are cached in `cache/tmdb_cache.json` so each film is only fetched once, and updating your report with new films is always faster than the first time.
+
+## Tests
+
+```bash
+python -m unittest discover -s tests -v
+```

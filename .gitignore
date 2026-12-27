@@ -1,4 +1,6 @@
 /.venv
+/.python/
+/.env
 __pycache__/
 /cache/*
 !/cache/.gitkeep

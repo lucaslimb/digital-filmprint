@@ -31,9 +31,10 @@ def generate_report(zip_path: str | Path | None = None) -> None:
     print(f"Loading data from {zip_path.name}...")
     data = load_data(zip_path)
     print("Running analysis...")
-    stats = get_all_stats(data)
+    from .filmprint import generate_journal
     print("Building HTML...")
-    html = _build_html(stats)
+    html = generate_journal(data)
+    OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         f.write(html)
     print(f"\nReport saved: {OUTPUT_FILE}")

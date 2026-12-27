@@ -8,7 +8,6 @@ film is only requested from the API once.
 """
 
 import json
-import os
 import re
 import threading
 import time
@@ -21,6 +20,7 @@ from pathlib import Path
 
 import pandas as pd
 import requests
+from dotenv import dotenv_values
 
 # ── Paths ───────────────────────────────────────────────────────────────────────
 _SCRIPT_DIR = Path(__file__).parent
@@ -32,7 +32,7 @@ TMDB_BASE   = "https://api.themoviedb.org/3"
 # ── TMDB key resolution ─────────────────────────────────────────────────────────
 
 def get_tmdb_api_key() -> str:
-    return os.environ.get("TMDB_API_KEY", "").strip()
+    return (dotenv_values(_ROOT_DIR / ".env").get("TMDB_API_KEY") or "").strip()
 
 
 # ── TMDB cache (module-level singleton) ─────────────────────────────────────────
@@ -186,6 +186,7 @@ def _fetch_tmdb(name: str, year, api_key: str) -> dict | None:
             cast_list = d.get("credits", {}).get("cast", [])
 
             meta = {
+                "original_language": d.get("original_language"),
                 "directors":        [c["name"]          for c in crew      if c.get("job") == "Director"],
                 "director_genders": [c.get("gender", 0) for c in crew      if c.get("job") == "Director"],
                 "genres":           [g["name"]           for g in d.get("genres", [])],
@@ -227,6 +228,7 @@ def _fetch_tmdb(name: str, year, api_key: str) -> dict | None:
             runtime = ep_runtimes[0] if ep_runtimes else None
 
             meta = {
+                "original_language": d.get("original_language"),
                 "directors":        directors,
                 "director_genders": dir_genders,
                 "genres":           [g["name"]           for g in d.get("genres", [])],
