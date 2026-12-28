@@ -32,7 +32,7 @@ class JournalTests(unittest.TestCase):
             "watchlist": pd.DataFrame(columns=["Date"]),
         }
         self.cache = {
-            "A|||1995": {"genres": ["Drama"], "directors": ["Director"], "cast": ["Actor"], "runtime": 100, "poster_path": "/a.jpg", "countries": ["France"], "original_language": "fr"},
+            "A|||1995": {"genres": ["Drama"], "directors": ["Director"], "cast": ["Actor"], "runtime": 100, "poster_path": "/a.jpg", "countries": ["France"], "original_language": "fr", "cast_genders": [1], "crew_roles": {"music": [{"name": "Composer", "gender": 2}], "writers": [{"name": "Writer", "gender": 0}]}},
             "B|||2001": {"genres": ["Drama"], "runtime": 35},
         }
 
@@ -69,6 +69,10 @@ class JournalTests(unittest.TestCase):
         self.assertEqual(year["charts"]["language"][0]["label"], "French")
         self.assertEqual(year["charts"]["country-language"][0]["country"], "France")
         self.assertIn("France", journal["geography"]["places"])
+        self.assertEqual(year["cast_gender"]["Feminine"], 1)
+        self.assertEqual(year["charts"]["music"][0]["label"], "Composer")
+        self.assertEqual(year["charts"]["writers"][0]["label"], "Writer")
+        self.assertEqual(year["charts"]["music"][0]["films"][0]["name"], "A")
 
     def test_embedded_data_does_not_close_script(self):
         with patch("src.filmprint.build_journal", return_value={"name": "</script>&"}):

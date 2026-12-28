@@ -84,6 +84,21 @@ h1 em,h2 em{font-weight:400;color:var(--accent)}
 .chapter{padding:calc(var(--head) + clamp(20px,3.4vh,44px)) 7% clamp(20px,3.4vh,44px);justify-content:center}
 .chapter-inner{width:100%;max-width:1600px;margin:auto;display:flex;flex-direction:column;gap:clamp(15px,2.5vh,35px);min-height:calc(100svh - var(--head) - clamp(40px,6.8vh,88px))}
 .chapter:nth-of-type(odd){background:#e9e1d5}
+#slides .chapter[data-tone="paper"]{background:var(--paper)}
+#slides .chapter[data-tone="shade"]{background:#e9e1d5}
+.chapter-pair>#credits .chart-area{border-top:0;padding-top:0}
+@media(min-width:901px){
+ .chapter-pair>#credits .chapter-body{grid-template-columns:minmax(0,1fr) minmax(160px,24%)}
+ .chapter-pair>#credits .chapter-body>.feature{grid-column:2;grid-row:1}
+ .chapter-pair>#credits .chapter-body>.graph{grid-column:1;grid-row:1}
+ .chapter-pair>#credits .chapter-body>.feature,
+ .chapter-pair>#directors .chapter-body>.feature{align-self:center;justify-self:center;width:100%;text-align:center}
+ .chapter-pair>#directors .feature-image,.chapter-pair>#directors .feature-caption{margin-inline:auto}
+
+ .chapter-pair>#credits .feature{display:flex;flex-direction:column;align-items:center;text-align:center;width:100%}
+ .chapter-pair>#credits .feature-image,.chapter-pair>#credits .director-placeholder{width:auto;max-width:100%;margin-inline:auto}
+ .chapter-pair>#credits .feature-caption{width:100%;text-align:center}
+}
 .chapter-head{display:flex;align-items:end;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);padding-bottom:18px}
 .chapter h2{font-size:clamp(46px,6vw,94px);line-height:1;margin-top:9px}
 .chapter-description{font-family:var(--serif);font-size:clamp(16px,1.7vw,25px);color:var(--muted);max-width:420px;line-height:1.3}
@@ -171,6 +186,82 @@ h1 em,h2 em{font-weight:400;color:var(--accent)}
 .filmprint-pages button{border:1px solid var(--line);padding:5px 10px}
 .filmprint-pages button:disabled{opacity:.4;cursor:default}
 @media(max-width:600px){.filmprint-chart{grid-template-columns:1fr}.filmprint-rings{max-height:260px}.country-feature{flex-direction:row}.country-feature .globe-canvas{width:110px;flex:none}.country-feature .globe-reset{display:none}}
+.people-workspace-host{display:flex;flex-direction:column;min-height:0;flex:1}
+.people-workspace-host>.people-workspace{flex:1;min-height:0}
+.chapter-pair>#cast-overview .chapter-body{display:block}
+#cast-overview .chapter-body>.feature{display:none}
+#cast-overview .graph{height:100%}
+@media(min-width:901px){
+ .graph:has(.overview-grid)>.chart-area{display:flex;flex-direction:column;flex:1;min-height:0;max-height:none;overflow:hidden}
+ .overview-grid{flex:1}
+}
+.overview-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:clamp(20px,4vw,70px);height:100%;min-height:0}
+.overview-collab{margin-top:clamp(20px,4vh,40px)}
+.collab-row{display:flex;justify-content:space-between;gap:6px;font-size:11px;padding:4px 0;border-bottom:1px solid var(--line)}
+.collab-row small{white-space:nowrap}
+.overview-grid h3{font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.4vw,36px);margin:0 0 14px}
+.overview-grid .gender-track{height:clamp(20px,4vh,48px)}
+.company-panel{display:flex;flex-direction:column;min-height:0}
+.company-map{position:relative;flex:1;min-height:160px;max-height:50vh;background:var(--line)}
+.company-tile{position:absolute;border:2px solid var(--paper);color:#fff4e8;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;padding:clamp(3px,.6vw,10px);overflow:hidden}
+.company-tile:hover,.company-tile.selected{outline:2px solid var(--ink);outline-offset:-4px}
+.company-tile strong{font-size:clamp(10px,1vw,16px);line-height:1.1;overflow-wrap:anywhere}
+.company-tile small{font-size:10px;margin-top:4px}
+.company-detail{font-size:13px;color:var(--muted);padding:8px 0}
+.company-panel .filmprint-pages{justify-content:space-between}
+@media(max-width:700px){.overview-grid{grid-template-columns:1fr}.company-map{height:260px;flex:none}}
+.credits-workspace{display:flex;flex-direction:column;gap:12px;min-height:0}
+.gender-summary{border-bottom:1px solid var(--line);padding-bottom:10px}
+.gender-summary h3{font-family:var(--serif);font-size:clamp(17px,1.6vw,24px);font-weight:400;margin:0 0 5px}
+.gender-track{height:10px;display:flex;overflow:hidden;background:var(--line)}
+.gender-track i{height:100%}
+.gender-key{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:6px}
+.gender-key span{display:flex;align-items:center;gap:5px}
+.gender-key i{width:8px;height:8px;display:inline-block}
+.credit-list{display:flex;flex-direction:column;overflow-y:auto;min-height:0;max-height:45vh}
+.credit-row{display:grid;grid-template-columns:minmax(0,1fr) 65px 65px;gap:8px;text-align:left;align-items:center;padding:7px 3px;border-bottom:1px solid var(--line);font-size:13px}
+.credit-row:hover,.credit-row.selected{background:#b9774722}
+.credit-row span:not(:first-child){text-align:right;color:var(--muted)}
+.credit-heading{font-size:10px;text-transform:uppercase;letter-spacing:1px}
+@media(min-width:901px){
+ .graph:has(.credits-workspace)>.chart-area{display:flex;flex-direction:column;overflow:hidden}
+ .credits-workspace{flex:1}
+ .credits-workspace>.people-workspace{flex:1;min-height:0}
+ .credits-workspace>.credit-list{flex:1;max-height:none}
+}
+.people-workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(16px,2vw,32px)}
+.people-chart,.people-gallery{min-width:0}
+.people-chart .controls{margin-bottom:8px}
+.people-gallery{border-left:1px solid var(--line);padding-left:clamp(12px,1.5vw,24px)}
+.people-gallery h3,.people-chart h3{font-family:var(--serif);font-size:clamp(19px,2vw,30px);font-weight:400;margin:0 0 10px}
+.people-posters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.people-poster{min-width:0;display:flex;flex-direction:column;align-items:center}
+.people-poster img,.people-poster-placeholder{width:100%;aspect-ratio:2/3;object-fit:contain;display:block}
+.people-poster-placeholder{background:var(--wine);color:#ead3bb;display:grid;place-items:center;font-size:11px;padding:5px;text-align:center}
+.people-poster figcaption{font-family:var(--serif);font-size:12px;line-height:1.2;margin-top:4px;overflow-wrap:anywhere;text-align:center}
+.people-poster small{display:block;font:10px var(--sans);color:var(--muted);margin-top:3px}
+.people-gallery .filmprint-pages{margin-top:10px;justify-content:space-between}
+@media(min-width:901px){.people-poster img,.people-poster-placeholder{max-height:clamp(75px,16vh,200px)}}
+@media(max-width:700px){.people-workspace{grid-template-columns:1fr}.people-gallery{border-left:0;border-top:1px solid var(--line);padding:12px 0 0}.people-posters{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* The person chart and gallery share the available chapter height. */
+.people-chart,.people-gallery{display:flex;flex-direction:column;min-height:0}
+.people-chart>.controls,.people-chart>h3,.people-chart>.director-pie,.people-chart>.director-scale,
+.people-gallery>h3,.people-gallery>.filmprint-pages{flex:none}
+.people-chart>.director-list{flex:1;min-height:0;max-height:none;overflow-y:auto}
+.people-gallery .filmprint-pages{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-top:auto;padding-top:10px}
+.people-gallery .filmprint-pages button:first-child{justify-self:start}
+.people-gallery .filmprint-pages button:nth-child(3){justify-self:end}
+.people-gallery .filmprint-pages span{grid-column:2;grid-row:1}
+.people-gallery .filmprint-pages button:nth-child(3){grid-column:3;grid-row:1}
+@media(min-width:901px){
+ .graph:has(.people-workspace)>.chart-area{display:flex;overflow:hidden}
+ .people-workspace{flex:1;min-height:0;align-items:stretch}
+ .people-posters{flex:1;min-height:0;grid-template-rows:repeat(2,minmax(0,1fr));align-content:start}
+ .people-poster{min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;align-items:stretch}
+ .people-poster img,.people-poster-placeholder{width:100%;height:100%;min-height:0;max-height:none;aspect-ratio:auto;object-fit:contain}
+ .people-poster figcaption{align-self:start}
+}
+@media(max-width:900px){.people-chart>.director-list{max-height:220px}}
 .director-panels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2vw,32px)}
 .director-panel{min-width:0}
 .director-panel h3{font-family:var(--serif);font-size:clamp(19px,2vw,30px);font-weight:400;line-height:1.15;margin:0 0 10px}
@@ -201,6 +292,12 @@ h1 em,h2 em{font-weight:400;color:var(--accent)}
  .slide{height:100svh}
  .chapter-inner{min-height:0;height:100%}
  .chapter-body,.graph{min-height:0}
+ .chapter-body{align-items:stretch}
+ .chapter-body>.feature{align-self:start;max-height:100%;overflow:auto}
+ .graph{display:flex;flex-direction:column;height:100%;overflow:hidden}
+ .graph>.controls{flex:none}
+ .graph>.chart-area{flex:1;min-height:0;max-height:none;overflow:auto}
+ .chapter-head,.chapter-foot{flex-shrink:0}
  .feature-image{max-height:min(45vh,calc(100svh - 330px))}
  .chart-area{max-height:calc(100svh - 310px);overflow:auto}
  .hero-art{align-items:stretch;padding:clamp(20px,4vw,64px) 7%}
@@ -216,6 +313,281 @@ h1 em,h2 em{font-weight:400;color:var(--accent)}
 @media(max-width:900px){.top{gap:12px;padding:0 3%}.top-rule{display:none}.period{gap:6px}.hero{grid-template-columns:1fr 43%}.hero-copy{padding-left:7%}.poster-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:16px 0}.poster img,.poster-placeholder{max-height:24vh;aspect-ratio:2/3}.poster:nth-child(even){transform:none}.hero-art{padding:20px 8%}.chapter{padding-left:4%;padding-right:4%}}
 @media(max-width:600px){:root{--head:96px}.top{height:var(--head);flex-wrap:wrap;align-content:center;gap:5px 10px;padding:8px 16px}.brand{font-size:21px}.brand svg{width:25px;height:25px}.chapter-select{margin-left:auto;max-width:118px;padding:5px}.period{order:3;flex-basis:100%}.period .micro{font-size:9px}.period-list button{padding:5px 8px}.hero{display:flex}.hero-copy{padding:26px 20px 14px;justify-content:start}.hero-art{min-height:0;padding:13px 20px 17px;flex:1}.hero h1{font-size:clamp(46px,12vw,72px);margin:14px 0 9px}.intro{font-size:19px}.profile-meta{margin-top:5px}.hero-stats{margin-top:16px;padding-top:10px}.stat strong{font-size:29px}.hero-copy .slide-foot{margin-top:16px;padding-top:8px}.poster-grid{grid-template-columns:repeat(4,minmax(0,1fr));padding:12px 0}.poster img,.poster-placeholder{max-height:none}.poster figcaption{font-size:10px}.art-heading,.art-foot{font-size:8px;padding:7px 0}.chapter{padding:calc(var(--head) + 16px) 16px 16px}.chapter-inner{min-height:calc(100svh - var(--head) - 32px);gap:12px}.chapter-head{display:block;padding-bottom:10px}.chapter h2{font-size:43px}.chapter-description{font-size:15px;margin-top:5px}.chapter-body{grid-template-columns:1fr;gap:12px}.feature{display:flex;gap:12px;align-items:center}.feature-image,.feature-fallback{width:48px;height:72px;flex:none;object-fit:contain}.feature-caption{border:0;margin:0;padding:0}.feature-caption strong{font-size:18px;margin-top:2px}.controls{gap:8px;margin-bottom:10px}.segment button{padding:5px 7px}.bars,.axis-side{height:20vh}.axis-chart{grid-template-columns:29px minmax(0,1fr) 28px;column-gap:4px}.rank-row{font-size:12px;padding:3px 0}.slide-foot{padding-top:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;scroll-snap-type:none}*{transition:none!important}}
+
+/* Additional analyses */
+#film-years-extra .chapter-body,#viewing-extra .chapter-body{display:block}
+#film-years-extra .chapter-body>.feature,#viewing-extra .chapter-body>.feature{display:none}
+#film-years-extra .chart-area,#viewing-extra .chart-area{border-top:0;padding-top:0}
+.extra-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,72px);align-items:start}
+.extra-panel{min-width:0}
+.extra-panel h3{font-family:var(--serif);font-size:clamp(25px,3vw,48px);font-weight:400;letter-spacing:-.045em;line-height:1.1}
+.extra-panel>.chart-note{margin:6px 0 16px}
+.extra-panel .controls{margin:18px 0}
+.delay-histogram{height:clamp(130px,29vh,300px);display:flex;align-items:stretch;gap:3px;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to top,transparent 0 calc(25% - 1px),var(--line) 25%);padding:0 3px 20px}
+.hist-column{flex:1;min-width:0;position:relative;display:flex;align-items:end;justify-content:center}
+.hist-column i{display:block;background:var(--wine);width:80%;min-width:1px}
+.hist-column small{position:absolute;top:100%;font-size:10px;color:var(--muted)}
+.hist-axis{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin:8px 0}
+.extra-posters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.extra-posters img,.extra-poster-fallback{width:100%;height:clamp(76px,17vh,185px);object-fit:contain;display:block}
+.extra-poster-fallback{display:grid;place-items:center;background:var(--line);font-family:var(--serif);padding:5px}
+.extra-posters figcaption{font-family:var(--serif);font-size:14px;line-height:1.15;margin-top:5px}
+.extra-posters small,.rewatch-delay-row small{color:var(--muted);font-size:11px}
+.streak-row,.rewatch-delay-row{padding:8px 0;border-bottom:1px solid var(--line)}
+.timeline-label{display:flex;justify-content:space-between;gap:8px;font-size:12px;align-items:baseline}
+.timeline-label strong{font-family:var(--serif);font-size:18px;font-weight:400;white-space:nowrap}
+.streak-track,.gap-track{height:7px;background:var(--line);margin-top:5px;overflow:hidden}
+.streak-track i,.gap-track i{display:block;height:100%;background:var(--wine)}
+.gap-track i{background:#b97747}
+.network-svg{width:100%;height:clamp(150px,34vh,360px);display:block;color:var(--ink)}
+.network-svg g[role=button]{cursor:pointer}
+.network-svg g[role=button]:focus circle,.network-svg g[role=button]:hover circle{stroke:var(--ink);stroke-width:3}
+.network-links{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.network-links button{border:1px solid var(--line);padding:4px 7px;font-size:11px}
+.delay-list{max-height:clamp(150px,38vh,410px);overflow-y:auto;scrollbar-color:#a87572 transparent;scrollbar-width:thin}
+.rewatch-delay-row{display:block;width:100%;text-align:left}
+.rewatch-delay-row:hover{background:#d9cabb}
+.tag-matrix{display:grid;gap:3px;margin:18px 0;align-items:stretch}
+.matrix-heading,.matrix-label{font-size:10px;color:var(--muted);overflow-wrap:anywhere;align-self:center}
+.matrix-heading{text-align:center}
+.matrix-cell{min-height:clamp(22px,4vh,42px);border:1px solid var(--line);font-size:11px}
+.matrix-cell:disabled{color:var(--muted);cursor:default}
+@media(max-width:700px){.extra-panels{grid-template-columns:1fr;gap:22px}.extra-posters img,.extra-poster-fallback{height:100px}}
+
+.gallery-pages{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding-top:10px}
+.gallery-pages button:first-child{justify-self:start}
+.gallery-pages button:last-child{justify-self:end}
+.people-gallery .gallery-pages{margin-top:auto}
+.film-extra-panels{height:100%;align-items:stretch}
+.release-gallery{display:flex;flex-direction:column;min-height:0}
+.release-gallery-content{display:flex;flex-direction:column;flex:1;min-height:0}
+.release-gallery-content .people-posters{flex:1;min-height:0}
+.release-gallery-content .gallery-pages{margin-top:auto}
+.delay-extremes{margin-top:14px}
+.delay-extremes h4{font-family:var(--serif);font-size:20px;font-weight:400;margin:0 0 4px}
+.delay-result{padding:7px 0;border-bottom:1px solid var(--line)}
+.delay-result small{font-size:11px;color:var(--muted)}
+@media(min-width:901px){
+ .release-gallery-content .people-posters{grid-template-rows:repeat(2,minmax(0,1fr))}
+ .release-gallery-content .people-poster{min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;align-items:stretch}
+ .release-gallery-content .people-poster img,.release-gallery-content .people-poster-placeholder{height:100%;min-height:0;aspect-ratio:auto;object-fit:contain}
+}
+
+.diverging-chart{width:100%;max-width:1100px;margin:0 auto}
+.diverging-chart h3{font-family:var(--serif);font-size:clamp(29px,3.5vw,54px);font-weight:400;letter-spacing:-.045em}
+.diverging-chart>.chart-note{margin:5px 0 15px}
+.diverging-header,.diverging-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.diverging-header{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);font-weight:700;border-bottom:1px solid var(--line)}
+.diverging-header span{padding:8px 12px}
+.diverging-header span:first-child{text-align:right}
+.diverging-row{border-bottom:1px solid var(--line)}
+.diverging-half{min-width:0;padding:7px 12px}
+.diverging-half.streak{border-right:1px solid var(--muted);text-align:right}
+.diverging-track{height:12px;display:flex;align-items:center;position:relative}
+.diverging-half.streak .diverging-track{justify-content:flex-end}
+.diverging-line{height:3px;display:block;position:relative;background:var(--wine)}
+.diverging-line:after{content:'';position:absolute;top:50%;transform:translateY(-50%);width:7px;height:7px;border-radius:50%;background:inherit}
+.diverging-half.streak .diverging-line:after{left:0}
+.diverging-half.gap .diverging-line{background:#b97747}
+.diverging-half.gap .diverging-line:after{right:0}
+.diverging-label{display:flex;flex-direction:column;gap:2px;font-size:12px}
+.diverging-label strong{font-weight:600}
+.diverging-label small,.diverging-scale{color:var(--muted);font-size:11px}
+.diverging-scale{text-align:center;margin:10px 0}
+@media(max-width:600px){.diverging-half,.diverging-header span{padding:5px 6px}.diverging-label small{font-size:10px}}
+
+.diverging-chart{display:flex;flex-direction:column;max-width:1300px}
+.diverging-row{flex:1;min-height:0;align-items:stretch}
+.diverging-half{display:flex;flex-direction:column;justify-content:center;padding:clamp(6px,1.1vh,14px) clamp(12px,2vw,28px)}
+.diverging-track{height:clamp(16px,3vh,32px)}
+.diverging-line{height:4px}
+.diverging-line:after{width:9px;height:9px}
+.diverging-label{gap:4px}
+.diverging-label strong{font-size:clamp(16px,2.2vh,25px);font-family:var(--serif);font-weight:400}
+.diverging-label small{font-size:clamp(11px,1.45vh,16px)}
+@media(min-width:901px){
+ #viewing-extra .graph>.chart-area{display:flex;overflow:hidden}
+ .diverging-chart{flex:1;min-height:0;width:100%}
+}
+@media(max-width:600px){
+ .diverging-half{padding:8px 7px}
+ .diverging-label small{font-size:10px}
+}
+
+.delay-heading{font-family:var(--serif);font-size:20px;font-weight:400;margin:12px 0 4px}
+.release-delay-content .gallery-pages{margin-top:8px}
+
+/* Keep the release analysis within its slide. */
+@media(min-width:901px){
+ #film-years-extra .graph>.chart-area{display:flex;overflow:hidden}
+ #film-years-extra .film-extra-panels{flex:1;min-width:0;min-height:0}
+ #film-years-extra .film-extra-panels>.extra-panel{min-height:0}
+ #film-years-extra .release-delay-content:has(.delay-extremes){
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.5vw,24px)
+ }
+ #film-years-extra .delay-extremes{margin-top:0}
+ #film-years-extra .extra-panel .controls{margin:clamp(8px,1.5vh,16px) 0}
+ #film-years-extra .delay-result{padding:clamp(4px,.8vh,8px) 0}
+ #film-years-extra .delay-result .timeline-label{align-items:start;flex-direction:column;gap:2px}
+ #film-years-extra .delay-result .timeline-label strong{font-size:clamp(14px,1.8vh,20px)}
+ #film-years-extra .delay-result small{display:block;line-height:1.35}
+ #film-years-extra .release-gallery-content .people-posters{grid-template-rows:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:901px) and (max-height:650px){
+ #film-years-extra .extra-panel h3{font-size:clamp(22px,4vh,34px)}
+ #film-years-extra .extra-panel>.chart-note{margin:4px 0 8px;font-size:11px}
+ #film-years-extra .delay-result{padding:3px 0}
+ #film-years-extra .delay-extremes h4,#film-years-extra .delay-heading{font-size:16px}
+ #film-years-extra .gallery-pages{padding-top:4px}
+}
+
+.popularity-chart{width:100%;max-width:1100px;margin:auto;display:flex;flex-direction:column}
+.popularity-chart h3{font-family:var(--serif);font-size:clamp(28px,3.3vw,50px);font-weight:400;letter-spacing:-.045em}
+.popularity-chart>.chart-note{margin:5px 0 12px}
+.popularity-head,.popularity-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(75px,1fr) minmax(0,1fr);gap:clamp(8px,2vw,30px);align-items:center}
+.popularity-head{font-size:10px;text-transform:uppercase;letter-spacing:1.4px;color:var(--muted);font-weight:700}
+.popularity-head span:first-child,.popularity-name.obscure{text-align:right}
+.popularity-head span:nth-child(2){text-align:center}
+.popularity-row{flex:1;border-top:1px solid var(--line);padding:clamp(8px,1.5vh,18px) 0}
+.popularity-name strong,.popularity-name small{display:block}
+.popularity-name strong{font-family:var(--serif);font-size:clamp(15px,1.8vw,25px);font-weight:400;line-height:1.15}
+.popularity-name small{color:var(--muted);font-size:11px;margin-top:3px}
+.popularity-dots{width:100%;display:block}
+@media(min-width:901px){
+ #viewing-extra .graph>.chart-area:has(.popularity-chart){display:flex;overflow:hidden}
+ .popularity-chart{flex:1;min-height:0}
+}
+
+.viewing-analysis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,48px);width:100%;min-height:0}
+.viewing-streaks,.viewing-popularity{min-width:0;min-height:0}
+.viewing-popularity{border-left:1px solid var(--line);padding-left:clamp(14px,2vw,32px)}
+.viewing-analysis .diverging-chart h3,.popularity-cloud h3{font-family:var(--serif);font-size:clamp(24px,2.7vw,42px);font-weight:400;letter-spacing:-.045em}
+.viewing-analysis .diverging-half{padding:5px 6px}
+.viewing-analysis .diverging-label strong{font-size:clamp(14px,1.3vw,20px)}
+.viewing-analysis .diverging-label small{font-size:10px}
+.cloud-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.cloud-column h4{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:7px;margin:0}
+.cloud-film{padding:clamp(5px,1vh,12px) 0;border-bottom:1px solid var(--line)}
+.cloud-film strong{font-family:var(--serif);font-weight:400;line-height:1.08;display:block;overflow-wrap:anywhere}
+.cloud-film small{font-size:10px;color:var(--muted);display:block;margin-top:3px}
+@media(min-width:901px){
+ #viewing-extra .graph>.chart-area:has(.viewing-analysis){display:flex;overflow:hidden}
+ .viewing-analysis{flex:1}
+ .viewing-streaks{display:flex}
+}
+@media(max-width:900px){.viewing-analysis{grid-template-columns:1fr}.viewing-popularity{border-left:0;border-top:1px solid var(--line);padding:16px 0 0}}
+
+.popularity-cloud{width:100%;display:flex;flex-direction:column}
+.cloud-legend{display:flex;gap:12px;font-size:10px;text-transform:uppercase;letter-spacing:1px;margin:10px 0}
+.cloud-legend .obscure,.cloud-word.obscure{color:#80654e}
+.cloud-legend .famous,.cloud-word.famous{color:var(--wine)}
+.word-cloud{--cloud-unit:clamp(12px,1.1vw,19px);display:flex;flex-wrap:wrap;align-items:center;align-content:center;justify-content:center;gap:7px 13px;line-height:1.05;padding:8px 0}
+.cloud-word{font-family:var(--serif);font-weight:400;line-height:1.05;overflow-wrap:anywhere;max-width:100%}
+@media(min-width:901px){.viewing-popularity{display:flex}.word-cloud{flex:1}}
+
+.cloud-item{display:inline-flex;align-items:baseline;gap:4px}
+.cloud-score{font-family:var(--sans);font-size:10px;color:var(--muted);white-space:nowrap}
+
+.matrix-navigation{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px}
+.matrix-navigation .gallery-pages{display:flex;padding-top:3px}
+
+.tag-matrix-scroll{overflow-x:auto;max-width:100%;scrollbar-color:#a87572 transparent;scrollbar-width:thin}
+.tag-matrix-scroll .tag-matrix{margin:12px 0;gap:2px}
+.tag-matrix-scroll .matrix-cell{min-height:clamp(22px,3.2vh,38px)}
+.tag-matrix-scroll .matrix-heading,.tag-matrix-scroll .matrix-label{overflow-wrap:normal}
+
+#diary-milestones .chapter-body,#diary-calendar .chapter-body{display:block}
+#diary-milestones .feature,#diary-calendar .feature{display:none}
+#diary-milestones .chart-area,#diary-calendar .chart-area{border:0;padding:0}
+.milestone-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,2vw,30px)}
+.milestone-card h3,.calendar-heading h3{font-family:var(--serif);font-weight:400;font-size:clamp(19px,2.1vw,34px);letter-spacing:-.04em}
+.milestone-card .people-poster{margin-top:12px}
+.milestone-card .people-poster img,.milestone-card .people-poster-placeholder{max-height:35vh;aspect-ratio:2/3;object-fit:contain}
+.milestone-card .chart-note{text-align:center;margin-top:6px}
+.calendar-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.calendar-heading select{background:transparent;border:1px solid var(--line);padding:6px 10px}
+.calendar-scroll{overflow-x:auto;padding:8px 0}
+.calendar-grid{display:grid;gap:3px;grid-template-rows:20px repeat(7,minmax(10px,1fr));min-width:650px}
+.calendar-cell{display:block;aspect-ratio:1;border-radius:2px;background:var(--line);min-width:0;padding:0}
+.calendar-cell.level-1{background:#c99d83}.calendar-cell.level-2{background:#ad755d}
+.calendar-cell.level-3{background:#85473d}.calendar-cell.level-4{background:var(--wine)}
+.calendar-day-label,.calendar-month,.calendar-legend,.calendar-detail{font-size:11px;color:var(--muted)}
+.calendar-month{white-space:nowrap}
+.calendar-legend{display:flex;align-items:center;gap:4px;margin-top:14px}
+.calendar-legend i{width:12px;height:12px}
+.calendar-detail{margin-top:12px;min-height:2em}
+@media(max-width:900px){.milestone-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:901px){#diary-milestones .graph>.chart-area,#diary-calendar .graph>.chart-area{display:flex;flex-direction:column;justify-content:center;overflow:hidden}}
+
+.chapter-subhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.chapter-subhead h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.5vw,52px);letter-spacing:-.045em}
+
+#discovery .chapter-body,#watchlist-aging .chapter-body,#rating-surprises .chapter-body,#career .chapter-body{display:block}
+#discovery .feature,#watchlist-aging .feature,#rating-surprises .feature,#career .feature{display:none}
+#discovery .chart-area,#watchlist-aging .chart-area,#rating-surprises .chart-area,#career .chart-area{border:0;padding:0}
+.discovery-chart h3,.watchlist-chart h3,.surprise-chart h3,.career-chart h3,.rating-history h3{font:400 clamp(26px,3vw,48px) var(--serif);letter-spacing:-.045em}
+.discovery-plot{display:flex;gap:clamp(5px,2vw,30px);align-items:end;height:clamp(130px,35vh,380px);padding-top:12px}
+.discovery-column{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center}
+.discovery-stack{flex:1;width:100%;display:flex;flex-direction:column;justify-content:end}
+.discovery-stack i{display:block;width:100%}
+.discovery-column small,.aging-row small,.history-card small{font-size:11px;color:var(--muted)}
+.aging-row{padding:clamp(4px,.8vh,10px) 0;border-bottom:1px solid var(--line)}
+.surprise-grid,.history-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,50px)}
+.surprise-grid h4,.history-card h4{font:400 clamp(18px,2vw,28px) var(--serif);margin:8px 0}
+.history-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.history-card svg{width:100%;max-height:20vh}
+@media(min-width:901px){#discovery .graph>.chart-area,#watchlist-aging .graph>.chart-area,#rating-surprises .graph>.chart-area,#career .graph>.chart-area{display:flex;flex-direction:column;justify-content:center;overflow:hidden}}
+@media(max-width:700px){.history-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+#rewatches .chapter-body:has(.rating-history){display:block}
+#rewatches .chapter-body:has(.rating-history)>.feature{display:none}
+#rewatches .graph:has(.rating-history){height:auto}
+
+.discovery-values{margin-top:12px;border-top:1px solid var(--line)}
+.discovery-value-row{display:grid;grid-template-columns:minmax(75px,1fr) repeat(var(--discovery-years),minmax(0,1fr));gap:6px;padding:5px 0;border-bottom:1px solid var(--line);font-size:12px;text-align:center}
+.discovery-value-row strong{text-align:left;font-weight:600}
+.discovery-value-row span{font-variant-numeric:tabular-nums}
+.discovery-chart .discovery-plot{height:clamp(100px,27vh,300px)}
+
+#diary-calendar .graph>.chart-area{justify-content:center}
+#diary-calendar .calendar-heading{margin-bottom:6px}
+#diary-calendar .calendar-legend{margin-top:5px}
+#diary-calendar .calendar-detail{margin-top:4px;min-height:0}
+#diary-calendar .calendar-grid{gap:2px}
+#diary-calendar .calendar-cell{max-height:clamp(9px,2vh,22px)}
+#diary-calendar .discovery-chart{margin-top:clamp(12px,2vh,24px);border-top:1px solid var(--line);padding-top:8px}
+#diary-calendar .discovery-chart h3{font-size:clamp(20px,2.1vw,32px);margin-bottom:6px}
+.discovery-bar-row{display:grid;grid-template-columns:45px minmax(50px,1fr) minmax(180px,auto);gap:10px;align-items:center;padding:4px 0;font-size:12px}
+.discovery-bar-track{display:flex;height:clamp(10px,1.8vh,20px)}
+.discovery-bar-values{display:flex;gap:10px;font-size:11px;white-space:nowrap}
+@media(max-width:700px){.discovery-bar-row{grid-template-columns:40px 1fr}.discovery-bar-values{grid-column:2;flex-wrap:wrap}}
+
+.career-circles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,2vw,32px);margin-top:16px}
+.career-circle{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px}
+.career-circle svg{width:100%;max-width:190px;max-height:28vh}
+.career-circle strong{font:400 clamp(15px,1.6vw,25px) var(--serif)}
+.career-circle small{color:var(--muted);font-size:11px}
+.minimum-select{background:transparent;border:1px solid var(--line);padding:6px 10px}
+@media(max-width:700px){.career-circles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+#rewatch-analysis .chapter-body,#tag-analysis .chapter-body{display:block}
+#rewatch-analysis .feature,#tag-analysis .feature{display:none}
+#rewatch-analysis .chart-area,#tag-analysis .chart-area{border:0;padding:0}
+.rewatch-analysis-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(18px,3vw,45px)}
+.rewatch-rating-panel .history-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rewatch-rating-panel .history-card svg{max-height:15vh}
+@media(max-width:900px){.rewatch-analysis-grid{grid-template-columns:1fr}}
+
+#rewatch-analysis .delay-list{max-height:none;overflow:visible}
+#rewatch-analysis .history-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(5px,1vh,12px)}
+#rewatch-analysis .history-card{min-height:0}
+#rewatch-analysis .history-card h4{font-size:clamp(14px,1.6vw,23px);margin:2px 0}
+#rewatch-analysis .history-card svg{display:block;width:100%;height:clamp(55px,11vh,110px);max-height:none}
+#rewatch-analysis .rewatch-rating-panel .chart-note{margin:0 0 5px;font-size:11px}
+@media(min-width:901px){
+ #rewatch-analysis .graph>.chart-area{display:flex;overflow:hidden}
+ #rewatch-analysis .rewatch-analysis-grid{flex:1;min-height:0;align-content:center}
+}
 </style>
 </head>
 <body>
@@ -233,16 +605,26 @@ Filmprint</button>
 const DATA = /* JOURNAL_DATA */ null;
 const $=id=>document.getElementById(id);
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined&&text!==null)n.textContent=text;return n};
+const ratingFormat=new Intl.NumberFormat('en-US',{minimumFractionDigits:0,maximumFractionDigits:1,useGrouping:false});
+const formatRating=value=>ratingFormat.format(value);
+const formatAverage=value=>Number(value).toFixed(2);
 let period='all', active=0;
-const state=DATA.groups.map(g=>({option:g.options[0][0],rank:'count',selected:0}));
+const state=DATA.groups.map(g=>({option:g.options[0]?.[0]||null,rank:'count',selected:0}));
 const slides=[];
+const directorsSlide=DATA.groups.findIndex(g=>g.id==='directors')+1;
+const creditsSlide=DATA.groups.findIndex(g=>g.id==='credits')+1;
+const overviewSlide=DATA.groups.findIndex(g=>g.id==='cast-overview')+1;
+const parents={'credits':'directors','cast-overview':'directors','film-years-extra':'film-years','viewing':'film-years','viewing-extra':'film-years','diary-milestones':'film-years','diary-calendar':'film-years','discovery':'film-years','watchlist-aging':'film-years','rating-surprises':'film-years','career':'directors','rewatch-analysis':'rewatches','tag-analysis':'tags'};
+const parentSlide=i=>i && parents[DATA.groups[i-1].id] ? DATA.groups.findIndex(g=>g.id===parents[DATA.groups[i-1].id])+1 : i;
+const chapterSlides=[0,...DATA.groups.map((g,i)=>parents[g.id]?null:i+1).filter(i=>i!==null)];
+const chapterNumber=i=>chapterSlides.indexOf(parentSlide(i));
 function go(i){if(slides[i])slides[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}
 function foot(i){
  const f=el('div','slide-foot '+(i?'chapter-foot':''));
- f.append(el('span','index',String(i+1).padStart(2,'0')+' / '+String(DATA.groups.length+1).padStart(2,'0')));
+ f.append(el('span','index',String(chapterNumber(i)+1).padStart(2,'0')+' / '+String(chapterSlides.length).padStart(2,'0')));
  const actions=el('div');actions.style.display='flex';actions.style.gap='18px';
- if(i){const b=el('button','prev');b.append(el('span','arrow','↑'),document.createTextNode('Previous'));b.onclick=()=>go(i-1);actions.append(b)}
- if(i<DATA.groups.length){const b=el('button','next');b.append(document.createTextNode(i?'Next chapter':'Explore the journal'),el('span','arrow','↓'));b.onclick=()=>go(i+1);actions.append(b)}
+ if(i){const b=el('button','prev');b.append(el('span','arrow','↑'),document.createTextNode('Previous'));b.onclick=()=>go(chapterSlides[Math.max(0,chapterNumber(i)-1)]);actions.append(b)}
+ if(chapterNumber(i)<chapterSlides.length-1){const b=el('button','next');b.append(document.createTextNode(i?'Next chapter':'Explore the journal'),el('span','arrow','↓'));b.onclick=()=>go(chapterSlides[chapterNumber(i)+1]);actions.append(b)}
  f.append(actions);return f;
 }
 function hero(){
@@ -277,7 +659,7 @@ function hero(){
 }
 function renderStats(){
  const p=DATA.periods[period],root=$('heroStats');root.replaceChildren();
- for(const [v,label] of [[p.count,'Films watched'],[p.average===null?'—':p.average.toFixed(2)+' ★','Average rating'],[p.reviews,'Reviews']]){
+ for(const [v,label] of [[p.count,'Films watched'],[p.average===null?'—':formatAverage(p.average)+' ★','Average rating'],[p.reviews,'Reviews']]){
  const d=el('div','stat');d.append(el('strong',null,v),el('span',null,label));root.append(d);
  }
  const details=p.profile_details, lengths=$('lengthStats');lengths.replaceChildren();
@@ -288,7 +670,7 @@ function renderStats(){
  const review=$('reviewHighlight');review.replaceChildren();review.hidden=!details.review;
  if(details.review){const r=details.review;
   review.append(el('div','figure-label','Latest review'),el('p','review-quote','“'+r.text+'”'),
-   el('div','review-film',r.name+(r.year?' · '+r.year:'')+(r.rating!==null?' · '+r.rating+' ★':'')));
+   el('div','review-film',r.name+(r.year?' · '+r.year:'')+(r.rating!==null?' · '+formatRating(r.rating)+' ★':'')));
  }
  $('heroExtra').textContent=[p.rewatches+' rewatches',p.likes+' liked',p.watchlist+' on watchlist'].join(' · ');
  const people=$('peopleGrid');people.replaceChildren();
@@ -426,12 +808,13 @@ function countryFeature(root,row,onPick,focusName){
  root.append(cap);
 }
 function renderCountries(st,area,pic,controls){
- segment(controls,'Group by',[['countries','Country'],['language','Language'],['country-language','Country · language']],st.option,k=>{
-  st.option=k;st.countryPage=0;st.countryName=null;st.countryFocus=null;renderChapter(DATA.groups.findIndex(g=>g.id==='countries'));
+ segment(controls,'Group by',[['countries','Country'],['language','Language'],['country-language','Country · language'],['coproduction','Co-production network']],st.option,k=>{
+  st.option=k;st.countryPage=0;st.countryName=null;st.countryFocus=null;st.posterPage=0;st.directorName=null;renderChapter(DATA.groups.findIndex(g=>g.id==='countries'));
  });
  segment(controls,'Rank by',[['count','Entries'],['rating','Rating']],st.rank,k=>{
-  st.rank=k;st.countryPage=0;st.countryName=null;st.countryFocus=null;renderChapter(DATA.groups.findIndex(g=>g.id==='countries'));
+  st.rank=k;st.countryPage=0;st.countryName=null;st.countryFocus=null;st.posterPage=0;st.directorName=null;renderChapter(DATA.groups.findIndex(g=>g.id==='countries'));
  });
+ if(st.option==='coproduction'){renderNetwork(st,area,pic);return}
  const source=DATA.periods[period].charts[st.option]||[];
  const rows=st.rank==='rating'?[...source].filter(r=>r.rated>=3).sort((a,b)=>b.rating-a.rating||b.count-a.count):source;
  if(!rows.length){countryFeature(pic,null);area.append(el('p','empty','No matching country or language data for this period.'));return}
@@ -495,14 +878,13 @@ function renderCountries(st,area,pic,controls){
   ring(radius,r.count/max,'#54232c');ring(radius-4.5,(r.rating||0)/5,'#b97747');
   group.onclick=()=>select(r);svg.append(group);
   const b=el('button','filmprint-row'+(r===chosen?' selected':''));b.dataset.country=r.label;
-  b.setAttribute('aria-label',r.label+', '+r.count+' entries, '+(r.rating===null?'unrated':r.rating.toFixed(2)+' stars'));
+  b.setAttribute('aria-label',r.label+', '+r.count+' entries, '+(r.rating===null?'unrated':formatAverage(r.rating)+' stars'));
   b.append(el('span','number',String(page*12+i+1).padStart(2,'0')),el('span',null,r.label),
-   el('span','entries',r.count),el('span','rating',r.rating===null?'—':r.rating.toFixed(2)+'★'));
+   el('span','entries',r.count),el('span','rating',r.rating===null?'—':formatAverage(r.rating)+'★'));
   b.onclick=()=>select(r);list.append(b);
  });
  wrap.append(svg,listWrap);area.append(wrap);
 
- area.append(el('p','chart-note','Language is the original film language from TMDB. Films with multiple production countries appear in each country.'));
 }
 function personFeature(root,row,kind){
  root.replaceChildren();
@@ -511,77 +893,495 @@ function personFeature(root,row,kind){
   const im=el('img','feature-image person-image');im.src=row.person_image;im.alt=row.label;
   im.onerror=()=>im.replaceWith(placeholder());root.append(im);
  }else root.append(placeholder());
- const cap=el('div','feature-caption');cap.append(el('span','figure-label',kind==='cast'?'Selected performer':'Selected director'),
+ const cap=el('div','feature-caption');cap.append(el('span','figure-label',kind==='cast'?'Selected performer':kind==='directors'?'Selected director':'Selected credit'),
   el('strong',null,row?row.label:'Unavailable'));
  if(row)cap.append(el('small',null,row.count+' films watched'));
  root.append(cap);
 }
+function posterCard(f,note){
+ const fig=el('figure','people-poster'),placeholder=()=>el('div','people-poster-placeholder',f.name);
+ if(f.poster){const im=el('img');im.src=f.poster;im.alt=f.name+' poster';im.loading='lazy';im.onerror=()=>im.replaceWith(placeholder());fig.append(im)}
+ else fig.append(placeholder());
+ const cap=el('figcaption',null,f.name);
+ if(note)cap.append(el('small',null,note));
+ fig.append(cap);return fig;
+}
+function pageNavigation(page,pages,change){
+ const nav=el('div','filmprint-pages gallery-pages'),previous=el('button',null,'Previous'),next=el('button',null,'Next');
+ previous.disabled=page===0;next.disabled=page>=pages-1;
+ previous.onclick=()=>change(page-1);next.onclick=()=>change(page+1);
+ nav.append(previous,el('span',null,(page+1)+' / '+pages),next);return nav;
+}
 function renderPeople(st,area,pic,kind){
- const rows=DATA.periods[period].charts[kind]||[];
- const plural=kind==='cast'?'performers':'directors';
- const minimum=st.minFilms||4,entryMinimum=st.minEntries||4;
- const entries=rows.filter(r=>r.count>=entryMinimum);
- const ranked=rows.filter(r=>r.count>=minimum && r.rating!==null)
-  .sort((a,b)=>b.rating-a.rating||b.count-a.count||a.label.localeCompare(b.label));
- const chosen=rows.find(r=>r.label===st.directorName)||entries[0]||ranked[0]||rows[0];
- const select=(r)=>{
-  st.directorName=r.label;personFeature(pic,r,kind);
-  area.querySelectorAll('[data-director]').forEach(n=>n.classList.toggle('selected',n.dataset.director===r.label));
- };
- personFeature(pic,chosen,kind);
- const panels=el('div','director-panels');
- const minimumControl=(value,aria,onChange)=>{
-  const label=el('label','control');label.append(el('span','control-label','Minimum films'));
-  const select=el('select','director-min');select.setAttribute('aria-label',aria);
-  for(const n of [1,2,3,4,5,6,7,8,9,10,15,20,25]){
-   const opt=el('option',null,n===25?'25+':String(n));opt.value=n;select.append(opt);
-  }
-  select.value=String(value);select.onchange=()=>onChange(Number(select.value));
-  label.append(select);return label;
- };
+ const rows=DATA.periods[period].charts[kind]||[],plural=kind==='cast'?'performers':kind==='directors'?'directors':'credits';
+ const mode=st.peopleMode||'entries',minimum=mode==='entries'?(st.minEntries||4):(st.minFilms||4);
+ const visible=rows.filter(r=>r.count>=minimum && (mode==='entries'||r.rating!==null));
+ if(mode==='ranking')visible.sort((a,b)=>b.rating-a.rating||b.count-a.count||a.label.localeCompare(b.label));
+ let chosen=visible.find(r=>r.label===st.directorName)||visible[0]||null;
  const refresh=()=>{area.replaceChildren();renderPeople(st,area,pic,kind)};
- const left=el('section','director-panel'),leftHead=el('div','director-panel-head');
- leftHead.append(el('h3',null,'By entries'),minimumControl(entryMinimum,'Minimum films for entries chart',n=>{st.minEntries=n;refresh()}));
- left.append(leftHead);
- if(entries.length){
-  const colors=entries.map((_,i)=>'hsl('+((i*137.508+345)%360)+' 35% '+(36+(i%3)*9)+'%)');
-  const total=entries.reduce((sum,r)=>sum+r.count,0);let offset=0;
-  const stops=entries.map((r,i)=>{const start=offset;offset+=r.count;return colors[i]+' '+(start/total*100)+'% '+(offset/total*100)+'%'});
-  const pie=el('button','director-pie');pie.type='button';pie.style.background='conic-gradient('+stops.join(',')+')';
-  pie.setAttribute('aria-label',plural+' by entries. Select a person from the list below.');
-  pie.onclick=e=>{
-   const box=pie.getBoundingClientRect(),x=e.clientX-box.left-box.width/2,y=e.clientY-box.top-box.height/2;
-   if(!x&&!y)return;
-   const value=((Math.atan2(x,-y)/(2*Math.PI)+1)%1)*total;
-   let sum=0;const r=entries.find(item=>(sum+=item.count)>value);if(r)select(r);
-  };
-  left.append(pie);
-  const list=el('div','director-list');
-  entries.forEach((r,i)=>{
-   const b=el('button','director-row'+(chosen===r?' selected':''));b.type='button';b.dataset.director=r.label;
-   const dot=el('i','dot');dot.style.background=colors[i];
-   b.append(dot,el('span','name',r.label),el('span','value',r.count));b.onclick=()=>select(r);list.append(b);
-  });left.append(list);
- }else left.append(el('p','empty','No '+plural+' meet this minimum in this period.'));
- const right=el('section','director-panel'),head=el('div','director-panel-head');
- head.append(el('h3',null,'By rating'));
- head.append(minimumControl(minimum,'Minimum films for rating ranking',n=>{st.minFilms=n;refresh()}));right.append(head);
- const scale=el('div','director-scale');for(let n=0;n<=5;n++)scale.append(el('span',null,n));right.append(scale);
- const list=el('div','director-list');
- for(const r of ranked){
-  const b=el('button','director-rating-row'+(chosen===r?' selected':''));b.type='button';b.dataset.director=r.label;
-  const line=el('span','director-rating-label');line.append(el('span',null,r.label),el('span','rank-val',r.rating.toFixed(2)+' ★'));
-  const track=el('span','director-rating-track'),fill=el('i');fill.style.width=(r.rating/5*100)+'%';track.append(fill);
-  b.title=r.count+' films watched, '+r.rated+' rated';b.append(line,track);b.onclick=()=>select(r);list.append(b);
+ const workspace=el('div','people-workspace'),chart=el('section','people-chart'),gallery=el('section','people-gallery');
+ workspace.append(chart,gallery);area.append(workspace);
+ function posters(){
+  gallery.replaceChildren(el('h3',null,'Watched films'));
+  const films=chosen?.films||[],pageSize=6,pages=Math.ceil(films.length/pageSize);
+  const page=Math.min(st.posterPage||0,Math.max(0,pages-1));
+  if(!films.length){gallery.append(el('p','empty','No films to display.'));return}
+  const grid=el('div','people-posters');
+  for(const f of films.slice(page*pageSize,(page+1)*pageSize))grid.append(posterCard(f,f.year));
+  gallery.append(grid,pageNavigation(page,pages,target=>{st.posterPage=target;posters()}));
  }
- if(ranked.length)right.append(list);else right.append(el('p','empty','No rated '+plural+' meet this minimum.'));
- panels.append(left,right);area.append(panels);
+ function select(r){
+  chosen=r;st.directorName=r.label;st.posterPage=0;personFeature(pic,r,kind);posters();
+  chart.querySelectorAll('[data-director]').forEach(n=>n.classList.toggle('selected',n.dataset.director===r.label));
+ }
+ const controls=el('div','controls');
+ segment(controls,'Display',[['entries','Entries'],['ranking','Ranking']],mode,k=>{
+  st.peopleMode=k;st.posterPage=0;refresh();
+ });
+ const label=el('label','control');label.append(el('span','control-label','Minimum films'));
+ const min=el('select','director-min');min.setAttribute('aria-label','Minimum films');
+ for(const n of [1,2,3,4,5,6,7,8,9,10,15,20,25]){
+  const opt=el('option',null,n===25?'25+':String(n));opt.value=n;min.append(opt);
+ }
+ min.value=String(minimum);min.onchange=()=>{st[mode==='entries'?'minEntries':'minFilms']=Number(min.value);st.posterPage=0;refresh()};
+ label.append(min);controls.append(label);chart.append(controls);
+ chart.append(el('h3',null,mode==='entries'?'By entries':'By rating'));
+ personFeature(pic,chosen,kind);posters();
+ if(!visible.length){chart.append(el('p','empty','No '+plural+' meet this minimum.'));return}
+ const list=el('div','director-list');
+ if(mode==='entries'){
+  const colors=visible.map((_,i)=>'hsl('+((i*137.508+345)%360)+' 35% '+(36+(i%3)*9)+'%)');
+  const total=visible.reduce((sum,r)=>sum+r.count,0);let offset=0;
+  const stops=visible.map((r,i)=>{const start=offset;offset+=r.count;return colors[i]+' '+(start/total*100)+'% '+(offset/total*100)+'%'});
+  const pie=el('button','director-pie');pie.style.background='conic-gradient('+stops.join(',')+')';
+  pie.setAttribute('aria-label','Entries pie chart. Select a person from the list below.');
+  pie.onclick=e=>{
+   if(e.detail===0)return;
+   const box=pie.getBoundingClientRect(),x=e.clientX-box.left-box.width/2,y=e.clientY-box.top-box.height/2;
+   const value=((Math.atan2(x,-y)/(2*Math.PI)+1)%1)*total;
+   let sum=0;const r=visible.find(item=>(sum+=item.count)>value);if(r)select(r);
+  };chart.append(pie);
+  visible.forEach((r,i)=>{
+   const b=el('button','director-row'+(chosen===r?' selected':''));b.dataset.director=r.label;
+   const dot=el('i','dot');dot.style.background=colors[i];b.append(dot,el('span','name',r.label),el('span','value',r.count));
+   b.onclick=()=>select(r);list.append(b);
+  });
+ }else{
+  const scale=el('div','director-scale');for(let n=0;n<=5;n++)scale.append(el('span',null,n));chart.append(scale);
+  for(const r of visible){
+   const b=el('button','director-rating-row'+(chosen===r?' selected':''));b.dataset.director=r.label;
+   const line=el('span','director-rating-label');line.append(el('span',null,r.label),el('span','rank-val',formatAverage(r.rating)+' ★'));
+   const track=el('span','director-rating-track'),fill=el('i');fill.style.width=(r.rating/5*100)+'%';track.append(fill);
+   b.append(line,track);b.onclick=()=>select(r);list.append(b);
+  }
+ }
+ chart.append(list);
+}
+function genderSummary(){
+ const summary=el('section','gender-summary');summary.append(el('h3',null,'Cast gender distribution'));
+ const counts=DATA.periods[period].cast_gender||{},total=Object.values(counts).reduce((a,b)=>a+b,0);
+ const colors={Masculine:'#54232c',Feminine:'#b97747',Nonbinary:'#56837d',Unknown:'#b9afa2'};
+ const track=el('div','gender-track'),key=el('div','gender-key');
+ for(const [label,color] of Object.entries(colors)){
+  const n=counts[label]||0,part=el('i');part.style.background=color;part.style.width=(total?n/total*100:0)+'%';track.append(part);
+  const item=el('span'),dot=el('i');dot.style.background=color;
+  item.append(dot,document.createTextNode(label+' '+(total?Math.round(n/total*100):0)+'%'));key.append(item);
+ }
+ summary.append(track,key);
+ return summary;
+}
+function renderCastOverview(st,area){
+ const grid=el('div','overview-grid'),gender=el('div');gender.append(genderSummary());grid.append(gender);
+ const collab=el('section','overview-collab');collab.append(el('h3',null,'Director–actor collaborations'));
+ for(const r of (DATA.periods[period].charts.collaborations||[]).slice(0,5)){
+  const line=el('div','collab-row');line.append(el('span',null,r.director+' / '+r.actor),el('small',null,r.count+' films'));collab.append(line);
+ }
+ gender.append(collab);
+ const composers=el('section','overview-collab');composers.append(el('h3',null,'Director–composer collaborations'));
+ for(const r of DATA.periods[period].extras.composer_pairs){
+  const line=el('div','collab-row');line.append(el('span',null,r.director+' / '+r.composer),el('small',null,r.count+' films'));composers.append(line);
+ }
+ if(!DATA.periods[period].extras.composer_pairs.length)composers.append(el('p','empty','No matching credits.'));
+ gender.append(composers);
+ const panel=el('section','company-panel');panel.append(el('h3',null,'Production companies'));
+ const rows=DATA.periods[period].charts.companies||[],pages=Math.max(1,Math.ceil(rows.length/12));
+ const page=Math.min(st.companyPage||0,pages-1),shown=rows.slice(page*12,page*12+12);
+ const map=el('div','company-map'),detail=el('p','company-detail');detail.setAttribute('aria-live','polite');
+ panel.append(map,detail);grid.append(panel);area.append(grid);
+ const colors=['#54232c','#85434a','#a65d45','#b97747','#637d73','#45665f'];
+ function tileGroup(items,x,y,w,h,depth=0){
+  if(!items.length)return;
+  if(items.length===1){
+   const r=items[0],b=el('button','company-tile');
+   Object.assign(b.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%',background:colors[depth%colors.length]});
+   b.title=r.label+' · '+r.count+' films';
+   b.append(el('strong',null,r.label),el('small',null,r.count+' films'));
+   b.onclick=()=>{map.querySelectorAll('.selected').forEach(n=>n.classList.remove('selected'));b.classList.add('selected');
+    detail.textContent=r.label+' · '+r.count+' films · '+(r.rating===null?'Unrated':formatAverage(r.rating)+' ★')};
+   map.append(b);if(!detail.textContent)b.click();return;
+  }
+  const total=items.reduce((n,r)=>n+r.count,0);let split=1,sum=items[0].count;
+  while(split<items.length-1 && Math.abs(sum+items[split].count-total/2)<Math.abs(sum-total/2)){sum+=items[split].count;split++}
+  const fraction=sum/total;
+  if(w>=h){tileGroup(items.slice(0,split),x,y,w*fraction,h,depth+1);tileGroup(items.slice(split),x+w*fraction,y,w*(1-fraction),h,depth+1)}
+  else{tileGroup(items.slice(0,split),x,y,w,h*fraction,depth+1);tileGroup(items.slice(split),x,y+h*fraction,w,h*(1-fraction),depth+1)}
+ }
+ if(shown.length)tileGroup(shown,0,0,100,100);else detail.textContent='No production companies available.';
+ if(pages>1){
+  const nav=el('div','filmprint-pages'),prev=el('button',null,'Previous'),next=el('button',null,'Next');
+  prev.disabled=page===0;next.disabled=page===pages-1;
+  prev.onclick=()=>{st.companyPage=page-1;area.replaceChildren();renderCastOverview(st,area)};
+  next.onclick=()=>{st.companyPage=page+1;area.replaceChildren();renderCastOverview(st,area)};
+  nav.append(prev,el('span',null,(page+1)+' / '+pages),next);panel.append(nav);
+ }
+}
+function renderCredits(st,area,pic,controls){
+ const roles=[['cast','Actors'],['music','Music / score'],['writers','Writers'],['producers','Producers'],['cinematography','Cinematography'],['editing','Editing'],['art-direction','Art director'],['original-writer','Original writer']];
+ const role=st.creditRole||'cast';
+ segment(controls,'Credits',roles,role,k=>{st.creditRole=k;st.directorName=null;st.posterPage=0;st.peopleMode=null;renderChapter(DATA.groups.findIndex(g=>g.id==='credits'))});
+ renderPeople(st,area,pic,role);
+}
+
+function extraPanel(root,title,subtitle){
+ const p=el('section','extra-panel');p.append(el('h3',null,title));
+ if(subtitle)p.append(el('p','chart-note',subtitle));root.append(p);return p;
+}
+const monthName=new Intl.DateTimeFormat('en-US',{month:'long',timeZone:'UTC'});
+function readableDate(value){
+ if(!value)return '';
+ const [year,month,day]=value.split('-');
+ const date=new Date(Date.UTC(Number(year),Number(month)-1,Number(day)));
+ const n=Number(day),suffix=n%100>=11&&n%100<=13?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th');
+ return monthName.format(date)+' '+n+suffix+', '+year;
+}
+function renderFilmExtra(st,area){
+ const data=DATA.periods[period].extras,grid=el('div','extra-panels film-extra-panels');area.append(grid);
+ const p=extraPanel(grid,'Release-to-watch delay','Days between the first documented theatrical release and your first logged watch.');
+ const controls=el('div','controls');p.append(controls);
+ const content=el('div','release-delay-content');p.append(content);
+ const mode=st.releaseDelayMode||'normal';
+ segment(controls,'Display',[['normal','Fastest / longest'],['before','Before release']],mode,k=>{
+  st.releaseDelayMode=k;st.beforePage=0;area.replaceChildren();renderFilmExtra(st,area);
+ });
+ function result(root,r,early=false){
+  const row=el('div','delay-result'),label=el('div','timeline-label');
+  label.append(el('span',null,r.name),el('strong',null,r.days+(r.days===1?' day':' days')+(early?' early':'')));
+  row.append(label,el('small',null,readableDate(r.watched)+' watched · '+readableDate(r.release)+' release'));root.append(row);
+ }
+ if(mode==='before'){
+  const rows=data.before_release||[],size=3,pages=Math.max(1,Math.ceil(rows.length/size));
+  function show(){
+   content.replaceChildren();const page=Math.min(st.beforePage||0,pages-1);
+   content.append(el('h4','delay-heading','Watched before release'));
+   if(!rows.length)content.append(el('p','empty','No films logged before their documented theatrical release.'));
+   else {
+    for(const r of rows.slice(page*size,(page+1)*size))result(content,r,true);
+    content.append(pageNavigation(page,pages,target=>{st.beforePage=target;show()}));
+   }
+  }
+  show();
+ }else{
+  for(const [key,title] of [['fastest','Fastest watches'],['slowest','Longest waits']]){
+   const block=el('section','delay-extremes');block.append(el('h4',null,title));content.append(block);
+   const rows=data.delay_extremes[key];
+   if(!rows.length)block.append(el('p','empty','No eligible films with known theatrical dates.'));
+   for(const r of rows)result(block,r);
+  }
+ }
+ p.append(el('p','chart-note','Only films released on or after your first diary date are included.'));
+ const q=extraPanel(grid,period==='all'?'Current-year releases':data.current_year+' releases',data.current_year+' releases watched, ranked by personal rating.');
+ q.classList.add('release-gallery');
+ const films=data.current_releases,pageSize=6,pages=Math.max(1,Math.ceil(films.length/pageSize));
+ function gallery(){
+  q.querySelectorAll('.release-gallery-content').forEach(n=>n.remove());
+  const content=el('div','release-gallery-content'),page=Math.min(st.releasePage||0,pages-1);
+  if(films.length){
+   const posters=el('div','people-posters');
+   for(const f of films.slice(page*pageSize,(page+1)*pageSize))
+    posters.append(posterCard(f,f.year+(f.rating===null?' · Unrated':' · '+formatRating(f.rating)+' ★')));
+   content.append(posters,pageNavigation(page,pages,target=>{st.releasePage=target;gallery()}));
+  }else content.append(el('p','empty','No releases from '+data.current_year+' watched in this period.'));
+  q.append(content);
+ }
+ gallery();
+}
+function renderDiscovery(area){
+ const data=DATA.periods[period].extras.discovery,years=Object.keys(data).sort();
+ const section=el('section','discovery-chart');area.append(section);
+ section.append(el('h3',null,'Cinema discovery'));
+ const fields=[['directors','Directors','#54232c'],['countries','Countries','#b97747'],['genres','Genres','#56837d']];
+ const max=Math.max(1,...years.map(y=>fields.reduce((n,[k])=>n+data[y][k],0)));
+ for(const y of years){
+  const row=el('div','discovery-bar-row'),track=el('div','discovery-bar-track'),values=el('div','discovery-bar-values');
+  row.append(el('strong',null,y),track,values);
+  for(const [k,label,color] of fields){
+   const part=el('i');part.style.width=(data[y][k]/max*100)+'%';part.style.background=color;track.append(part);
+   const value=el('span',null,label+' '+data[y][k]);value.style.color=color;values.append(value);
+  }
+  section.append(row);
+ }
+}
+function renderWatchlist(area){
+ const rows=DATA.periods[period].extras.watchlist_aging,section=el('section','watchlist-chart');area.append(section);
+ section.append(el('h3',null,'Watchlist aging'),el('p','chart-note','Longest waiting films on your current watchlist, measured at the end of the selected period.'));
+ const max=Math.max(1,...rows.map(r=>r.days));
+ for(const r of rows){const row=el('div','aging-row'),label=el('div','timeline-label');label.append(el('span',null,r.name),el('strong',null,r.days+' days'));
+  const track=el('div','streak-track'),bar=el('i');bar.style.width=(r.days/max*100)+'%';track.append(bar);
+  row.append(label,track,el('small',null,'Added '+readableDate(r.added)));section.append(row)}
+ if(!rows.length)section.append(el('p','empty','No watchlist entries in this period.'));
+}
+function renderSurprises(area){
+ const data=DATA.periods[period].extras.surprises,section=el('section','surprise-chart');area.append(section);
+ section.append(el('h3',null,'Rating surprises'),el('p','chart-note','Your rating compared with the TMDB audience average, converted to five stars.'));
+ const grid=el('div','surprise-grid');section.append(grid);
+ for(const [key,title] of [['lower','Rated lower'],['higher','Rated higher']]){
+  const col=el('section');col.append(el('h4',null,title));grid.append(col);
+  for(const r of data[key]){const row=el('div','aging-row'),label=el('div','timeline-label');
+   label.append(el('span',null,r.name),el('strong',null,(r.difference>0?'+':'')+r.difference.toFixed(2)));
+   row.append(label,el('small',null,'You '+formatRating(r.own)+' ★ · TMDB '+formatAverage(r.community)+' ★'));col.append(row)}
+  if(!data[key].length)col.append(el('p','empty','No matching ratings.'));
+ }
+}
+function renderCareer(st,area){
+ const rows=DATA.periods[period].extras.career,section=el('section','career-chart');area.append(section);
+ section.append(el('h3',null,'Career exploration'),el('p','chart-note','Share of released TMDB directing credits watched, matched by title and year.'));
+ const controls=el('div','controls'),control=el('div','control'),select=el('select','minimum-select');
+ control.append(el('span','control-label','Minimum director filmography'));
+ select.setAttribute('aria-label','Minimum films directed');
+ for(const n of [1,2,3,4,5,6,7,8,9,10,15,20,25]){
+  const opt=el('option',null,n===25?'25+':String(n));opt.value=n;select.append(opt);
+ }
+ const minimum=st.careerMinimum||4;select.value=String(minimum);
+ select.onchange=()=>{st.careerMinimum=Number(select.value);area.replaceChildren();renderCareer(st,area)};
+ control.append(select);controls.append(control);section.append(controls);
+ const shown=rows.filter(r=>r.total>=minimum).slice(0,6),grid=el('div','career-circles');section.append(grid);
+ const ns='http://www.w3.org/2000/svg';
+ for(const r of shown){
+  const card=el('section','career-circle'),svg=document.createElementNS(ns,'svg');
+  svg.setAttribute('viewBox','0 0 120 120');svg.setAttribute('role','img');svg.setAttribute('aria-label',r.name+' '+r.percent+'% complete');
+  function ring(color,dash){const c=document.createElementNS(ns,'circle');for(const [k,v] of Object.entries({cx:60,cy:60,r:49,fill:'none',stroke:color,'stroke-width':9}))c.setAttribute(k,v);
+   if(dash!==null){c.setAttribute('stroke-dasharray',dash+' '+(2*Math.PI*49));c.setAttribute('transform','rotate(-90 60 60)')}return c}
+  svg.append(ring('#d0c3b3',null),ring('#54232c',2*Math.PI*49*r.percent/100));
+  const t=document.createElementNS(ns,'text');for(const [k,v] of Object.entries({x:60,y:65,'text-anchor':'middle','font-size':19,fill:'currentColor'}))t.setAttribute(k,v);
+  t.textContent=r.percent+'%';svg.append(t);card.append(svg,el('strong',null,r.name),el('small',null,r.watched+' / '+r.total+' films'));grid.append(card);
+ }
+ if(!shown.length)section.append(el('p','empty','No directors meet the minimum with available filmographies.'));
+}
+function renderRatingChanges(area){
+ const rows=DATA.periods[period].extras.rating_changes,section=el('section','rating-history');area.append(section);
+ section.append(el('p','chart-note','Five most logged rewatches. Unrated entries are included in the count.'));
+ const grid=el('div','history-grid');section.append(grid);
+ const ns='http://www.w3.org/2000/svg';
+ function shape(tag,attrs){const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n}
+ for(const r of rows){
+  const card=el('section','history-card');card.append(el('h4',null,r.name),el('small',null,r.rewatches+' rewatches'));grid.append(card);
+  const svg=shape('svg',{viewBox:'0 0 240 110',role:'img','aria-label':r.name+' rating history'});
+  for(let j=0;j<=5;j++){const y=90-j*16;svg.append(shape('line',{x1:18,y1:y,x2:234,y2:y,stroke:'var(--line)'}));
+   const t=shape('text',{x:2,y:y+3,'font-size':8,fill:'currentColor'});t.textContent=j;svg.append(t)}
+  const rated=r.history.filter(e=>e.rating!==null),times=rated.map(e=>Date.parse(e.date+'T00:00:00Z'));
+  if(!rated.length){card.append(el('small',null,'No recorded ratings.'));continue}
+  const first=Math.min(...times),last=Math.max(...times);
+  const points=rated.map((e,i)=>[18+(times[i]-first)/Math.max(1,last-first)*216,90-e.rating*16]);
+  svg.append(shape('polyline',{points:points.map(p=>p.join(',')).join(' '),fill:'none',stroke:'#54232c','stroke-width':2.5}));
+  points.forEach(([cx,cy])=>svg.append(shape('circle',{cx,cy,r:3,fill:'#b97747'})));card.append(svg);
+  card.append(el('small',null,readableDate(r.history[0].date)+' – '+readableDate(r.history[r.history.length-1].date)));
+ }
+ if(!rows.length)section.append(el('p','empty','No rated rewatch histories in this period.'));
+}
+function renderMilestones(area){
+ const m=DATA.periods[period].extras.milestones,grid=el('div','milestone-grid');area.append(grid);
+ for(const [key,title] of [['first','First diary entry'],['last','Last diary entry'],['oldest','Oldest film'],['newest','Newest film'],['shortest','Shortest film'],['longest','Longest film']]){
+  const card=el('section','milestone-card');card.append(el('h3',null,title));grid.append(card);
+  const r=m[key];
+  if(!r){card.append(el('p','empty','No data available.'));continue}
+  card.append(posterCard(r,r.year));
+  const detail=key==='shortest'||key==='longest'?r.runtime+' min':readableDate(r.date);
+  card.append(el('p','chart-note',detail));
+ }
+}
+function renderCalendar(st,area){
+ const dates=DATA.periods[period].extras.calendar,years=[...new Set(Object.keys(dates).map(d=>d.slice(0,4)))].sort().reverse();
+ if(!years.length){area.append(el('p','empty','No diary dates in this period.'));renderDiscovery(area);return}
+ const year=years.includes(st.calendarYear)?st.calendarYear:years[0];
+ const head=el('div','calendar-heading');head.append(el('h3',null,'Daily diary'));
+ if(years.length>1){
+  const select=el('select');select.setAttribute('aria-label','Calendar year');
+  for(const y of years){const o=el('option',null,y);o.value=y;select.append(o)}
+  select.value=year;select.onchange=()=>{st.calendarYear=select.value;area.replaceChildren();renderCalendar(st,area)};head.append(select);
+ }else head.append(el('span',null,year));
+ area.append(head);
+ const start=new Date(Date.UTC(+year,0,1)),end=new Date(Date.UTC(+year+1,0,1));
+ const offset=(start.getUTCDay()+6)%7,dayMs=86400000;
+ const total=Math.round((end-start)/dayMs),weeks=Math.ceil((offset+total)/7);
+ const wrap=el('div','calendar-scroll'),grid=el('div','calendar-grid');
+ grid.style.gridTemplateColumns='minmax(28px,auto) repeat('+weeks+',minmax(9px,1fr))';
+ wrap.append(grid);area.append(wrap);
+ const labels=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+ labels.forEach((label,i)=>{if(i%2===0){const l=el('span','calendar-day-label',label);l.style.gridColumn=1;l.style.gridRow=i+2;grid.append(l)}});
+ const detail=el('p','calendar-detail');detail.setAttribute('aria-live','polite');area.append(detail);
+ const counts=[];
+ for(let i=0;i<total;i++){
+  const d=new Date(+start+i*dayMs),iso=d.toISOString().slice(0,10),week=Math.floor((offset+i)/7),weekday=(offset+i)%7;
+  const entries=dates[iso]||[],n=entries.length;
+  if(n)counts.push(n);
+  if(d.getUTCDate()===1){
+   const label=el('span','calendar-month',new Intl.DateTimeFormat('en-US',{month:'short',timeZone:'UTC'}).format(d));
+   label.style.gridColumn=week+2;label.style.gridRow=1;grid.append(label);
+  }
+  const cell=el('button','calendar-cell level-'+Math.min(n,4));
+  cell.style.gridColumn=week+2;cell.style.gridRow=weekday+2;
+  cell.title=readableDate(iso)+' · '+n+' '+(n===1?'entry':'entries');cell.setAttribute('aria-label',cell.title);
+  cell.onclick=()=>{detail.textContent=cell.title+(n?' · '+entries.map(e=>e.name||'Untitled').join(', '):'')};grid.append(cell);
+ }
+ detail.textContent=year+' · '+counts.reduce((a,b)=>a+b,0)+' entries on '+counts.length+' days · Select a day for details.';
+ const legend=el('div','calendar-legend');legend.append(el('span',null,'Less'));
+ for(let i=0;i<=4;i++)legend.append(el('i','calendar-cell level-'+i));
+ legend.append(el('span',null,'More'));area.append(legend);
+ renderDiscovery(area);
+}
+function renderViewingExtra(st,area){
+ const data=DATA.periods[period].extras,wrap=el('section','diverging-chart');area.append(wrap);
+ wrap.append(el('h3',null,'Streaks × Gaps'),el('p','chart-note','Consecutive watch days and days without a diary entry, ranked separately on the same day scale.'));
+ const streaks=data.streaks.slice(0,5),gaps=data.gaps.slice(0,5);
+ const max=Math.max(1,...streaks.map(r=>r.days),...gaps.map(r=>r.days));
+ const header=el('div','diverging-header');
+ header.append(el('span',null,'Watch streaks'),el('span',null,'Longest gaps'));wrap.append(header);
+ if(!streaks.length&&!gaps.length){wrap.append(el('p','empty','No diary dates in this period.'));return}
+ const count=Math.max(streaks.length,gaps.length);
+ function half(r,side){
+  const cell=el('div','diverging-half '+side);
+  if(!r)return cell;
+  const track=el('div','diverging-track'),line=el('i','diverging-line');
+  line.style.width=(r.days/max*100)+'%';track.append(line);
+  const label=el('div','diverging-label');
+  label.append(el('strong',null,r.days+(r.days===1?' day':' days')),
+   el('small',null,readableDate(r.start)+(r.end!==r.start?' – '+readableDate(r.end):'')));
+  cell.append(track,label);return cell;
+ }
+ for(let i=0;i<count;i++){
+  const row=el('div','diverging-row');
+  row.append(half(streaks[i],'streak'),half(gaps[i],'gap'));wrap.append(row);
+ }
+}
+function renderPopularity(area){
+ const data=DATA.periods[period].extras.popularity_extremes;
+ const chart=el('section','popularity-cloud');area.append(chart);
+ chart.append(el('h3',null,'Obscure × Famous'));
+ const films=[...data.obscure.map(r=>({...r,kind:'obscure'})),...data.famous.map(r=>({...r,kind:'famous'}))];
+ if(!films.length){chart.append(el('p','empty','No popularity data available for this period.'));return}
+ const min=Math.min(...films.map(r=>r.popularity)),max=Math.max(...films.map(r=>r.popularity));
+ const legend=el('div','cloud-legend');
+ legend.append(el('span','obscure','Most obscure'),el('span','famous','Most famous'));chart.append(legend);
+ const cloud=el('div','word-cloud');chart.append(cloud);
+ const seen=new Set();
+ // Interleave the two rankings so their titles sit together in the cloud.
+ for(let i=0;i<Math.max(data.obscure.length,data.famous.length);i++){
+  for(const r of [data.famous[i],data.obscure[i]]){
+   if(!r)continue;
+   const key=r.name+'|'+r.year;if(seen.has(key))continue;seen.add(key);
+   const kind=data.famous.includes(r)?'famous':'obscure';
+   const word=el('span','cloud-word '+kind,r.name);
+   const floor=min>0?min:Math.min(...films.map(r=>r.popularity).filter(v=>v>0),1)/10;
+   const fraction=max===min?0.5:(Math.log(Math.max(r.popularity,floor))-Math.log(floor))/(Math.log(max)-Math.log(floor));
+   word.style.fontSize='calc(var(--cloud-unit) * '+(1+3.2*fraction)+')';
+   const item=el('span','cloud-item');
+   item.append(word,el('small','cloud-score',r.popularity.toFixed(2)));
+   item.title=(r.year?r.year+' · ':'')+'TMDB popularity '+r.popularity.toFixed(2);
+   cloud.append(item);
+  }
+ }
+}
+function renderNetwork(st,area,pic){
+ const pairs=DATA.periods[period].extras.coproductions;
+ area.append(el('div','figure-label','Co-production network'));
+ if(!pairs.length){countryFeature(pic,null);area.append(el('p','empty','No international co-productions in this period.'));return}
+ const counts=new Map();for(const r of pairs){counts.set(r.a,(counts.get(r.a)||0)+r.count);counts.set(r.b,(counts.get(r.b)||0)+r.count)}
+ const names=[...counts].sort((a,b)=>b[1]-a[1]).slice(0,12).map(r=>r[0]);
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+ svg.setAttribute('viewBox','0 0 500 340');svg.setAttribute('class','network-svg');svg.setAttribute('aria-label','Country co-production network');
+ const pos=new Map(names.map((n,i)=>[n,[250+160*Math.cos(2*Math.PI*i/names.length-Math.PI/2),170+125*Math.sin(2*Math.PI*i/names.length-Math.PI/2)]]));
+ const make=(tag,attrs)=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n};
+ const max=Math.max(...pairs.map(r=>r.count));
+ for(const r of pairs){if(!pos.has(r.a)||!pos.has(r.b))continue;const [x1,y1]=pos.get(r.a),[x2,y2]=pos.get(r.b);
+  svg.append(make('line',{x1,y1,x2,y2,stroke:'#a86b52','stroke-width':1+5*r.count/max,opacity:.55}));
+ }
+ const detail=el('p','chart-note');detail.setAttribute('aria-live','polite');
+ function select(name){st.networkName=name;countryFeature(pic,{country:name,label:name});
+  const links=pairs.filter(r=>r.a===name||r.b===name);detail.textContent=name+' · '+links.map(r=>(r.a===name?r.b:r.a)+' ('+r.count+')').join(' · ');
+ }
+ for(const name of names){const [x,y]=pos.get(name),g=make('g',{tabindex:0,role:'button','aria-label':name});
+  g.append(make('circle',{cx:x,cy:y,r:7,fill:'#54232c'}));
+  const t=make('text',{x,y:y-12,'text-anchor':'middle',fill:'currentColor','font-size':11});t.textContent=name;g.append(t);
+  g.onclick=()=>select(name);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(name)}};svg.append(g);
+ }
+ area.append(svg,detail);select(names.includes(st.networkName)?st.networkName:names[0]);
+ const list=el('div','network-links');
+ for(const r of pairs.slice(0,8)){const b=el('button',null,r.a+' / '+r.b+' · '+r.count);b.onclick=()=>select(r.a);list.append(b)}
+ area.append(list);
+}
+function renderRewatchDelay(st,area,pic){
+ const rows=DATA.periods[period].extras.rewatch_delays;
+ area.append(el('div','figure-label','Shortest first rewatch delays'));
+ if(!rows.length){feature(pic,null,{title:'Rewatches'});area.append(el('p','empty','No first-watch and rewatch date pairs in this period.'));return}
+ const max=Math.max(1,...rows.map(r=>r.days)),list=el('div','delay-list');area.append(list);
+ function select(r){feature(pic,{label:r.name,film:{name:r.name,year:r.year,poster:r.poster}},{title:'Rewatches'});}
+ rows.slice(0,3).forEach(r=>{
+  const b=el('button','rewatch-delay-row'),label=el('div','timeline-label');
+  label.append(el('span',null,r.name),el('strong',null,r.days+'d'));
+  const track=el('div','streak-track'),bar=el('i');bar.style.width=Math.max(1,r.days/max*100)+'%';track.append(bar);
+  b.append(label,track,el('small',null,readableDate(r.first)+' → '+readableDate(r.rewatch)));b.onclick=()=>select(r);list.append(b);
+ });select(rows[0]);area.append(el('p','chart-note','Days between the first logged watch and first logged rewatch.'));
+}
+function renderTagPairs(st,area,pic){
+ const data=DATA.periods[period].extras,pairs=data.tag_pairs,names=data.tag_names||[];
+ feature(pic,null,{title:'Tag combinations'});
+ area.append(el('div','figure-label','Tag combination matrix'));
+ if(!names.length){area.append(el('p','empty','No diary tags in this period.'));return}
+ const rows=names,cols=names;
+ const lookup=new Map(pairs.map(r=>[JSON.stringify([r.a,r.b].sort()),r.count])),max=Math.max(1,...pairs.map(r=>r.count));
+ const scroll=el('div','tag-matrix-scroll'),matrix=el('div','tag-matrix');
+ matrix.style.gridTemplateColumns='minmax(110px,1.5fr) repeat('+cols.length+',minmax(55px,1fr))';
+ matrix.style.minWidth=(110+cols.length*58)+'px';scroll.append(matrix);
+ const note=el('p','chart-note');note.setAttribute('aria-live','polite');
+ matrix.append(el('span'));
+ for(const n of cols)matrix.append(el('span','matrix-heading',n));
+ for(const a of rows){
+  matrix.append(el('span','matrix-label',a));
+  for(const b of cols){
+   const n=a===b?0:(lookup.get(JSON.stringify([a,b].sort()))||0);
+   const cell=el('button','matrix-cell',a===b?'·':String(n));cell.disabled=a===b;
+   cell.title=a===b?a+' · same tag':a+' + '+b+' · '+n+' entries';cell.setAttribute('aria-label',cell.title);
+   if(n){cell.style.background='rgba(84,35,44,'+(.16+.84*n/max)+')';if(n/max>.5)cell.style.color='#fff'}
+   if(a!==b)cell.onclick=()=>{note.textContent=cell.title};
+   matrix.append(cell);
+  }
+ }
+ area.append(scroll,note);note.textContent=names.length+' tags · Select a cell to inspect its combination.';
 }
 function renderChapter(i){
  const group=DATA.groups[i],st=state[i],s=slides[i+1];
  if(group.id==='viewing' && period!=='all' && st.option==='view-year')st.option='month';
  const controls=s.querySelector('.controls'),area=s.querySelector('.chart-area'),pic=s.querySelector('.feature');
  controls.replaceChildren();area.replaceChildren();
+ if(group.id==='rewatch-analysis'){
+  const grid=el('div','rewatch-analysis-grid'),delay=el('section','rewatch-delay-panel'),ratings=el('section','rewatch-rating-panel');
+  grid.append(delay,ratings);area.append(grid);renderRewatchDelay(st,delay,pic);renderRatingChanges(ratings);return;
+ }
+ if(group.id==='tag-analysis'){renderTagPairs(st,area,pic);return}
+ if(group.id==='discovery'){renderDiscovery(area);return}
+ if(group.id==='watchlist-aging'){renderWatchlist(area);return}
+ if(group.id==='rating-surprises'){renderSurprises(area);return}
+ if(group.id==='career'){renderCareer(st,area);return}
+ if(group.id==='diary-milestones'){renderMilestones(area);return}
+ if(group.id==='diary-calendar'){renderCalendar(st,area);return}
+ if(group.id==='film-years-extra'){renderFilmExtra(st,area);return}
+ if(group.id==='viewing-extra'){
+  const layout=el('div','viewing-analysis'),streaks=el('div','viewing-streaks'),popularity=el('div','viewing-popularity');
+  layout.append(streaks,popularity);area.append(layout);
+  renderViewingExtra(st,streaks);renderPopularity(popularity);return;
+ }
+ if(group.id==='cast-overview'){renderCastOverview(st,area);return}
+ if(group.id==='credits'){renderCredits(st,area,pic,controls);return}
  if(group.id==='directors'||group.id==='cast'){renderPeople(st,area,pic,group.id);return}
  if(group.id==='countries'){renderCountries(st,area,pic,controls);return}
  pic.classList.remove('country-feature');
@@ -589,7 +1389,10 @@ function renderChapter(i){
  const options=group.id==='viewing' && period!=='all'?group.options.filter(([key])=>key!=='view-year'):group.options;
  if(options.length>1)segment(controls,'Group by',options,st.option,k=>{st.option=k;update()});
  const temporal=['year','decade','century','view-year','month','weekday','rw-year','rw-decade','rw-century'].includes(st.option);
- if(!temporal)segment(controls,'Rank by',[['count','Entries'],['rating','Rating']],st.rank,k=>{st.rank=k;update()});
+ if(!temporal && !['rw-delay','rw-ratings','tag-pairs'].includes(st.option))segment(controls,'Rank by',[['count','Entries'],['rating','Rating']],st.rank,k=>{st.rank=k;update()});
+ if(st.option==='rw-ratings'){renderRatingChanges(area);return}
+ if(st.option==='rw-delay'){renderRewatchDelay(st,area,pic);return}
+ if(st.option==='tag-pairs'){renderTagPairs(st,area,pic);return}
  let rows=[...(DATA.periods[period].charts[st.option]||[])];
  const fullYearRange=(group.id==='film-years' && st.option==='year') || st.option==='rw-year';
  if(fullYearRange && rows.length){
@@ -601,7 +1404,7 @@ function renderChapter(i){
  }
  if(!temporal){
   if(st.rank==='rating')rows=rows.filter(r=>r.rated>=3).sort((a,b)=>b.rating-a.rating||b.count-a.count);
-  rows=rows.slice(0,12);
+  if(group.id!=='tags' || st.option!=='tags')rows=rows.slice(0,12);
  }
  feature(pic,rows[0],group);
  if(!rows.length){
@@ -613,7 +1416,7 @@ function renderChapter(i){
  for(const m of measures){const l=el('span');l.append(el('i','swatch '+(m==='rating'?'quality':'')),document.createTextNode(m==='count'?(group.id==='rewatches'?'Quantity · rewatches':'Quantity · films'):'Quality · average / 5'));legend.append(l)}area.append(legend);
  const max=Math.max(1,...rows.map(r=>r.count));
  const readout=el('p','chart-note');
- const describe=r=>r.label+' · '+r.count+(group.id==='rewatches'?' rewatches · ':' films · ')+(r.rating===null?'Unrated':r.rating.toFixed(2)+' ★')+' · '+r.rated+' rated';
+ const describe=r=>r.label+' · '+r.count+(group.id==='rewatches'?' rewatches · ':' films · ')+(r.rating===null?'Unrated':formatAverage(r.rating)+' ★')+' · '+r.rated+' rated';
  readout.textContent=describe(rows[0]);
  const choose=(r,index,node)=>{st.selected=index;feature(pic,r,group);readout.textContent=describe(r);
   s.querySelectorAll('[data-row]').forEach(n=>n.classList.toggle('selected',+n.dataset.row===index))};
@@ -653,29 +1456,48 @@ function renderChapter(i){
  area.append(el('p','chart-note',(group.id==='rewatches'?'Counts include only diary entries marked as rewatches. ':'Quantity uses film counts; viewing habits and tags use diary entries. ')+'Quality is the mean of available personal ratings, on a 0–5 scale.'+(temporal?'':' Quality rankings require at least 3 ratings.')));
 }
 function renderPeriod(){
- renderStats();state.forEach(st=>{st.selected=0;st.countryPage=0;st.countryName=null;st.countryFocus=null});DATA.groups.forEach((_,i)=>renderChapter(i));
+ renderStats();state.forEach(st=>{st.selected=0;st.companyPage=0;st.countryPage=0;st.countryName=null;st.countryFocus=null;st.posterPage=0;st.directorName=null});DATA.groups.forEach((_,i)=>renderChapter(i));
 }
 slides.push(hero());
 DATA.groups.forEach((g,i)=>{
  const s=el('section','slide chapter');s.id=g.id;
  const inner=el('div','chapter-inner'),head=el('div','chapter-head'),title=el('div');
- title.append(el('div','eyebrow','Chapter '+String(i+1).padStart(2,'0')),el('h2',null,g.title));head.append(title,el('p','chapter-description',g.description));
+ const n=chapterNumber(i+1);s.dataset.tone=n%2?'paper':'shade';
+ title.append(el('div','eyebrow','Chapter '+String(n).padStart(2,'0')),el('h2',null,g.title));
+ head.append(title,el('p','chapter-description',g.description));
  const body=el('div','chapter-body'),feature=el('figure','feature'),graph=el('div','graph');
- graph.append(el('div','controls'),el('div','chart-area'));body.append(feature,graph);inner.append(head,body,foot(i+1));s.append(inner);slides.push(s);
+ graph.append(el('div','controls'),el('div','chart-area'));body.append(feature,graph);
+ if(!parents[g.id])inner.append(head);
+ else if(g.id==='rewatch-analysis'||g.id==='tag-analysis'){
+  const sub=el('div','chapter-subhead');sub.append(el('h3',null,g.title));inner.append(sub);
+ }
+ else if(g.id==='viewing'){
+  const sub=el('div','chapter-subhead');sub.append(el('h3',null,g.title),el('p','chapter-description',g.description));inner.append(sub);
+ }
+ inner.append(body);
+ if(!['directors','cast-overview','film-years','film-years-extra','diary-milestones','diary-calendar','viewing','viewing-extra','discovery','watchlist-aging','credits','rewatches','tags'].includes(g.id))inner.append(foot(i+1));
+ s.append(inner);slides.push(s);
 });
-slides.forEach(s=>$('slides').append(s));
+const chapterPairs={};
+slides.forEach(s=>{
+ if(['directors','film-years','rewatches','tags'].includes(s.id)){
+  const pair=el('section','chapter-pair');pair.setAttribute('aria-label',DATA.groups.find(g=>g.id===s.id).title);
+  chapterPairs[s.id]=pair;pair.append(s);$('slides').append(pair);
+ }else if(parents[s.id])chapterPairs[parents[s.id]].append(s);
+ else $('slides').append(s);
+});
 const periods=['all',...Object.keys(DATA.periods).filter(k=>k!=='all').sort((a,b)=>+b-+a)];
 function periodButtons(){
  const root=$('periods');root.replaceChildren();
  periods.forEach(p=>{const b=el('button',null,p==='all'?'All-time':p);b.setAttribute('aria-pressed',String(period===p));b.onclick=()=>{period=p;periodButtons();renderPeriod()};root.append(b)});
 }
-['Profile',...DATA.groups.map(g=>g.title)].forEach((name,i)=>{const o=el('option',null,name);o.value=i;$('chapters').append(o)});
+chapterSlides.forEach(i=>{const o=el('option',null,i?DATA.groups[i-1].title:'Profile');o.value=i;$('chapters').append(o)});
 $('chapters').onchange=e=>go(+e.target.value);$('brand').onclick=()=>go(0);$('backTop').onclick=()=>go(0);
 let pending=false;
 function syncChapter(){
  let best=0,dist=Infinity;
  slides.forEach((s,i)=>{const d=Math.abs(s.getBoundingClientRect().top);if(d<dist){dist=d;best=i}});
- active=best;$('chapters').value=String(best);$('backTop').hidden=window.scrollY<window.innerHeight*.5;pending=false;
+ active=best;$('chapters').value=String(parentSlide(best));$('backTop').hidden=window.scrollY<window.innerHeight*.5;pending=false;
 }
 window.addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(syncChapter)}},{passive:true});
 document.addEventListener('keydown',e=>{if(/INPUT|SELECT|BUTTON|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='PageDown'||e.key==='ArrowDown'){e.preventDefault();go(Math.min(active+1,slides.length-1))}if(e.key==='PageUp'||e.key==='ArrowUp'){e.preventDefault();go(Math.max(active-1,0))}});

@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from . import analyzer, country_data
+from . import analyzer, country_data, crew_data, extra_data, release_data, filmography_data
 
 
 def _number(value):
@@ -98,6 +98,8 @@ def build_journal(data):
         for _, row in watched.iterrows():
             year = int(row["Year"]) if pd.notna(row.get("Year")) else None
             metas.append(analyzer._cache.get(f"{row['Name']}|||{year}") or {})
+    crew_data.fill_credits(watched, metas, api_key)
+    release_data.fill_theatrical_dates(watched, metas, api_key)
     ratings = {_key(r): _number(r.get("Rating")) for _, r in data["ratings"].iterrows()}
     films = {}
     for (_, row), meta in zip(watched.iterrows(), metas):
@@ -106,9 +108,11 @@ def build_journal(data):
         runtime = meta.get("runtime")
         films[_key(row)] = {
             "name": str(row["Name"]), "year": year, "rating": ratings.get(_key(row)),
-            "poster": _poster(meta), "directors": meta.get("directors") or [],
+            "poster": _poster(meta), "popularity": meta.get("popularity"), "tmdb_rating": meta.get("vote_average") if (meta.get("vote_count") or 0) > 0 else None, "theatrical_date": meta.get("theatrical_date"), "directors": meta.get("directors") or [],
             "cast": meta.get("cast") or [], "genres": meta.get("genres") or [],
             "countries": meta.get("countries") or [], "runtime": runtime,
+            "cast_genders": meta.get("cast_genders") or [], "crew_roles": meta.get("crew_roles") or {},
+            "companies": meta.get("production_companies") or [],
         }
     country_data.fill_languages(watched, metas, api_key)
     languages = country_data.language_names()
@@ -117,6 +121,7 @@ def build_journal(data):
             code = meta.get("original_language")
             films[_key(row)]["language"] = languages.get(code, code) if code and code != "xx" else None
     _person_portraits({name for film in films.values() for name in film["directors"]}, api_key)
+    filmography_data.fill_filmographies({name for film in films.values() for name in film["directors"]}, api_key)
     films_by_identity = {_identity(film_to_row): films[_key(film_to_row)]
                          for _, film_to_row in watched.iterrows()}
     diary = data["diary"].copy()
@@ -127,19 +132,52 @@ def build_journal(data):
     if not favorites:
         favorites = sorted((f for f in films.values() if f["poster"]), key=lambda f: f["rating"] or 0, reverse=True)[:4]
     groups = [
-        {"id": "film-years", "title": "Film years", "description": "The eras of cinema you return to.", "options": [
+        {"id": "film-years", "title": "Film Habits", "description": "The films, dates and rhythms of your diary.", "options": [
             ["year", "Year"], ["decade", "Decade"], ["century", "Century"]]},
-        {"id": "viewing", "title": "Viewing habits", "description": "When you spend time with films.", "options": [
+        {"id": "film-years-extra", "title": "Film years", "description": "", "options": []},
+        {"id": "diary-milestones", "title": "Diary milestones", "description": "", "options": []},
+        {"id": "diary-calendar", "title": "Diary calendar", "description": "", "options": []},
+        {"id": "viewing", "title": "Viewing patterns", "description": "When you spend time with films.", "options": [
             ["view-year", "Year"], ["month", "Month"], ["weekday", "Weekday"]]},
+        {"id": "viewing-extra", "title": "Viewing habits", "description": "", "options": []},
+        {"id": "watchlist-aging", "title": "Watchlist aging", "description": "", "options": []},
+        {"id": "rating-surprises", "title": "Rating surprises", "description": "", "options": []},
         {"id": "genres", "title": "Genres", "description": "The kinds of stories in your collection.", "options": [["genres", "Genre"], ["genres-decade", "Genre · decade"]]},
-        {"id": "directors", "title": "Directors", "description": "The filmmakers behind your viewing history.", "options": [["directors", "Director"]]},
-        {"id": "cast", "title": "Cast", "description": "The performers you have seen most often.", "options": [["cast", "Performer"]]},
-        {"id": "countries", "title": "Countries", "description": "Where your films were produced.", "options": [["countries", "Country"], ["language", "Language"], ["country-language", "Country · language"]]},
+        {"id": "directors", "title": "Cast & crew", "description": "The people and companies behind your films.", "options": [["directors", "Director"]]},
+        {"id": "cast-overview", "title": "Cast overview", "description": "", "options": []},
+        {"id": "credits", "title": "Cast analysis", "description": "", "options": [["music", "Music"], ["cast", "Actors"], ["writers", "Writers"], ["producers", "Producers"], ["cinematography", "Cinematography"], ["editing", "Editing"], ["art-direction", "Art director"], ["original-writer", "Original writer"]]},
+        {"id": "career", "title": "Career exploration", "description": "", "options": []},
+        {"id": "countries", "title": "Countries", "description": "Where your films were produced.", "options": [["countries", "Country"], ["language", "Language"], ["country-language", "Country · language"], ["coproduction", "Co-production network"]]},
         {"id": "rewatches", "title": "Rewatches", "description": "Explore films logged as rewatches.", "options": [
             ["rw-film", "Film"], ["rw-year", "Year"], ["rw-decade", "Decade"], ["rw-century", "Century"],
             ["rw-genres", "Genre"], ["rw-directors", "Director"], ["rw-cast", "Actor"]]},
+        {"id": "rewatch-analysis", "title": "Rewatch analysis", "description": "", "options": []},
         {"id": "tags", "title": "Diary tags", "description": "The labels you use to organize your diary.", "options": [["tags", "Tag"]]},
+        {"id": "tag-analysis", "title": "Tag combinations", "description": "", "options": []},
     ]
+    first_watches = {}
+    for _, row in diary.sort_values("_date").iterrows():
+        if pd.isna(row["_date"]):
+            continue
+        film = films.get(_key(row)) or films_by_identity.get(_identity(row), {})
+        if not film.get("name"):
+            continue
+        key = (film["name"], film["year"])
+        record = first_watches.setdefault(key, {"poster": film.get("poster")})
+        watched_date = row["_date"].date().isoformat()
+        if str(row.get("Rewatch", "")).strip().lower() == "yes":
+            record.setdefault("rewatch", watched_date)
+        else:
+            record.setdefault("first", watched_date)
+    rating_history = {}
+    for _, row in diary.sort_values("_date").iterrows():
+        if pd.isna(row["_date"]):
+            continue
+        film = films.get(_key(row)) or films_by_identity.get(_identity(row), {})
+        if film.get("name"):
+            key = (film["name"], film["year"])
+            rating_history.setdefault(key, []).append({"date": row["_date"].date().isoformat(),
+                "rating": _number(row.get("Rating")), "rewatch": str(row.get("Rewatch", "")).strip().lower() == "yes"})
     periods = {}
     portraits = {}
     cast_portrait_names = set()
@@ -176,7 +214,7 @@ def build_journal(data):
             film = films.get(_key(row)) or films_by_identity.get(_identity(row), {})
             event = dict(film)
             event.update({"rating": _number(row.get("Rating")) if pd.notna(row.get("Rating")) else film.get("rating"),
-                          "view_year": date.year, "month": date.month, "weekday": date.weekday(),
+                          "view_year": date.year, "month": date.month, "weekday": date.weekday(), "date": date.date().isoformat(),
                           "tags": [t.strip() for t in str(row.get("Tags", "")).split(",") if t.strip() and t.strip() != "nan"]})
             events.append(event)
             if str(row.get("Rewatch", "")).strip().lower() == "yes":
@@ -195,8 +233,8 @@ def build_journal(data):
             "month": _aggregate(events, lambda f: [f'{f["month"]:02d} {months[f["month"]-1]}']),
             "weekday": _aggregate(events, lambda f: [f'{f["weekday"]} {weekdays[f["weekday"]]}']),
             "genres": _aggregate(selected, lambda f: f["genres"]),
-            "directors": _aggregate(selected, lambda f: f["directors"]),
-            "cast": _aggregate(selected, lambda f: f["cast"]),
+            "directors": _aggregate(selected, lambda f: sorted(set(f["directors"]))),
+            "cast": _aggregate(selected, lambda f: sorted(set(f["cast"]))),
             "countries": _aggregate(selected, lambda f: f["countries"]),
             "tags": _aggregate(events, lambda f: f["tags"]),
             "rw-year": _aggregate(rewatches, year_label, True),
@@ -238,8 +276,41 @@ def build_journal(data):
             row["country_counts"] = dict(counts)
         for row in charts["country-language"]:
             row["country"] = pair_countries.get(row["label"])
+        for role in crew_data.ROLES:
+            charts[role] = _aggregate(selected, lambda f, role=role: [
+                p["name"] for p in f["crew_roles"].get(role, [])
+            ])
+            person_films = defaultdict(list)
+            for film in selected:
+                for person in film["crew_roles"].get(role, []):
+                    person_films[person["name"]].append({k: film.get(k) for k in ("name", "year", "poster", "rating")})
+            for row in charts[role]:
+                row["films"] = sorted(person_films[row["label"]], key=lambda f: (-(f["rating"] or 0), f["name"].casefold()))
+        charts["companies"] = _aggregate(selected, lambda f: sorted(set(f["companies"])))
+        collaborations = Counter((director, actor) for film in selected
+                                 for director in set(film["directors"]) for actor in set(film["cast"]))
+        charts["collaborations"] = [
+            {"director": director, "actor": actor, "count": count}
+            for (director, actor), count in collaborations.most_common(10)
+        ]
+
+        gender_labels = {1: "Feminine", 2: "Masculine", 3: "Nonbinary"}
+        gender_counts = Counter(gender_labels.get(g, "Unknown") for f in selected for g in f["cast_genders"])
+        for role in crew_data.ROLES:
+            for row in charts[role]:
+                path = analyzer._cache.get("person|||" + row["label"])
+                if isinstance(path, str) and path.startswith("/"):
+                    row["person_image"] = f"{analyzer.TMDB_IMG_BASE}w500{path}"
+                row["film"] = None
         for name in ("directors", "cast"):
+            person_films = defaultdict(list)
+            for film in selected:
+                for person in set(film[name]):
+                    person_films[person].append({k: film.get(k) for k in ("name", "year", "poster", "rating")})
+            for film_list in person_films.values():
+                film_list.sort(key=lambda f: (-(f["rating"] or 0), f["name"].casefold(), f["year"] or 0))
             for row in charts[name]:
+                row["films"] = person_films[row["label"]]
                 path = analyzer._cache.get("person|||" + row["label"])
                 if isinstance(path, str) and path.startswith("/"):
                     row["person_image"] = f"{analyzer.TMDB_IMG_BASE}w500{path}"
@@ -288,9 +359,17 @@ def build_journal(data):
             "runtime_known": len(runtimes),
         }
         rs = [f["rating"] for f in selected if f.get("rating") is not None]
-        periods[period] = {"count": len(selected), "rated": len(rs),
+        extras = extra_data.build_extras(selected, events, first_watches, period, diary["_date"].min().date().isoformat() if diary["_date"].notna().any() else None)
+        extras["discovery"] = extra_data.discovery_by_year(diary, films_by_identity, period)
+        extras["career"] = filmography_data.completion(selected, analyzer._cache,
+            (pd.Timestamp.today().date().isoformat() if period == "all" else period + "-12-31"))
+        extras["rating_changes"] = extra_data.rating_changes(rating_history, period)
+        extras["surprises"] = extra_data.rating_surprises(selected)
+        extras["watchlist_aging"] = extra_data.watchlist_aging(data["watchlist"], period)
+        periods[period] = {"extras": extras, "count": len(selected), "rated": len(rs),
                            "average": round(sum(rs)/len(rs), 2) if rs else None,
                            "logs": len(events), "charts": charts, "profile_details": profile_details,
+                           "cast_gender": dict(gender_counts),
                            "reviews": profile["total_reviews"] if period == "all" else int((pd.to_datetime(data["reviews"]["Date"], errors="coerce").dt.year == int(period)).sum()),
                            "likes": len(data["liked_films"]) if period == "all" else int((pd.to_datetime(data["liked_films"]["Date"], errors="coerce").dt.year == int(period)).sum()),
                            "watchlist": len(data["watchlist"]) if period == "all" else int((pd.to_datetime(data["watchlist"]["Date"], errors="coerce").dt.year == int(period)).sum()),
@@ -305,12 +384,20 @@ def build_journal(data):
             ranked = sorted((r for r in cast_rows if r["count"] >= minimum and r["rating"] is not None),
                             key=lambda r: (-r["rating"], -r["count"], r["label"].casefold()))
             cast_portrait_names.update(r["label"] for r in ranked[:25])
+    for period_data in periods.values():
+        for role in crew_data.ROLES:
+            people = period_data["charts"][role]
+            cast_portrait_names.update(r["label"] for r in people if r["count"] >= 4)
+            cast_portrait_names.update(r["label"] for r in sorted(
+                (r for r in people if r["rating"] is not None),
+                key=lambda r: (-r["rating"], -r["count"]))[:25])
     _person_portraits(cast_portrait_names, api_key)
     for period_data in periods.values():
-        for row in period_data["charts"]["cast"]:
-            path = analyzer._cache.get("person|||" + row["label"])
-            if isinstance(path, str) and path.startswith("/"):
-                row["person_image"] = f"{analyzer.TMDB_IMG_BASE}w500{path}"
+        for role in ("cast", *crew_data.ROLES):
+            for row in period_data["charts"][role]:
+                path = analyzer._cache.get("person|||" + row["label"])
+                if isinstance(path, str) and path.startswith("/"):
+                    row["person_image"] = f"{analyzer.TMDB_IMG_BASE}w500{path}"
     return {"profile": profile, "favorites": favorites[:4], "groups": groups, "periods": periods,
             "geography": country_data.geography()}
 
