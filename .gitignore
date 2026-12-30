@@ -1,6 +1,8 @@
 /.venv
 /.python/
 /.env
+/.env.local
+/.vercel/
 __pycache__/
 /cache/*
 !/cache/.gitkeep

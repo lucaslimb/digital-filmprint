@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "fastapi",
+  "fluid": true,
+  "functions": {
+    "app.py": {
+      "maxDuration": 300,
+      "includeFiles": "src/{input_menu.html,journal.html,geography.json,languages.json}"
+    }
+  },
+  "crons": [
+    { "path": "/api/cron/prune", "schedule": "0 4 * * *" }
+  ]
+}

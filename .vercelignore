@@ -1,0 +1,13 @@
+.venv/
+.python/
+.agents/
+.codex/
+.aws/
+.env
+.env.*
+cache/
+data/
+output/
+tests/
+scripts/
+__pycache__/

@@ -8,6 +8,7 @@ film is only requested from the API once.
 """
 
 import json
+import os
 import re
 import threading
 import time
@@ -16,7 +17,9 @@ import zipfile
 from collections import Counter
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from contextlib import contextmanager
 from pathlib import Path
+from typing import BinaryIO
 
 import pandas as pd
 import requests
@@ -32,14 +35,19 @@ TMDB_BASE   = "https://api.themoviedb.org/3"
 # ── TMDB key resolution ─────────────────────────────────────────────────────────
 
 def get_tmdb_api_key() -> str:
-    return (dotenv_values(_ROOT_DIR / ".env").get("TMDB_API_KEY") or "").strip()
+    key = os.environ.get("TMDB_API_KEY")
+    if key is None:
+        key = dotenv_values(_ROOT_DIR / ".env").get("TMDB_API_KEY")
+    return (key or "").strip()
 
 
 # ── TMDB cache (module-level singleton) ─────────────────────────────────────────
 
 _cache: dict        = {}
 _cache_loaded: bool = False
+_cache_writer = None
 _cache_lock          = threading.Lock()
+_cache_scope_lock    = threading.Lock()
 _rate_lock           = threading.Lock()
 _tmdb_request_times: deque[float] = deque()
 
@@ -80,9 +88,25 @@ def _load_cache() -> None:
 
 def _save_cache() -> None:
     with _cache_lock:
+        if _cache_writer is not None:
+            _cache_writer(_cache)
+            return
         CACHE_FILE.parent.mkdir(parents=True, exist_ok=True)
         with open(CACHE_FILE, "w", encoding="utf-8") as f:
             json.dump(_cache, f, ensure_ascii=False, indent=2)
+
+
+@contextmanager
+def use_metadata_cache(values, writer):
+    """Give one hosted analysis its own metadata cache, including its worker threads."""
+    global _cache, _cache_loaded, _cache_writer
+    with _cache_scope_lock:
+        previous = _cache, _cache_loaded, _cache_writer
+        _cache, _cache_loaded, _cache_writer = values, True, writer
+        try:
+            yield
+        finally:
+            _cache, _cache_loaded, _cache_writer = previous
 
 
 # ── TMDB fetch ──────────────────────────────────────────────────────────────────
@@ -257,7 +281,7 @@ def _fetch_tmdb(name: str, year, api_key: str) -> dict | None:
         return None
 
 
-def _enrich(watched: pd.DataFrame, api_key: str) -> list[dict | None]:
+def _enrich(watched: pd.DataFrame, api_key: str, *, progress=print) -> list[dict | None]:
     """
     Fetch TMDB metadata for every film in *watched* using concurrent requests.
     Up to 20 threads run in parallel while the shared rate-limiter keeps
@@ -283,7 +307,7 @@ def _enrich(watched: pd.DataFrame, api_key: str) -> list[dict | None]:
             with done_lock:
                 done += 1
                 if done % 50 == 0:
-                    print(f"  [TMDB] {done}/{total} films fetched...")
+                    progress(f"Loading TMDB metadata · {done} of {total} films")
                     _save_cache()
 
     _save_cache()
@@ -399,16 +423,16 @@ def get_hero_data(data: dict) -> dict:
 
 # ── Raw CSV loaders ─────────────────────────────────────────────────────────────
 
-def load_data(zip_path: str | Path) -> dict[str, pd.DataFrame]:
+def load_data(zip_path: str | Path | BinaryIO, *, max_csv_size: int | None = None) -> dict[str, pd.DataFrame]:
     """Load all relevant Letterboxd CSV exports from a zip file.
 
     TMDB cache is stored in ``cache/tmdb_cache.json`` next to this script,
     shared across all zip exports.
     """
-    zip_path = Path(zip_path)
-
     with zipfile.ZipFile(zip_path) as zf:
         def _read(member: str) -> pd.DataFrame:
+            if max_csv_size is not None and zf.getinfo(member).file_size > max_csv_size:
+                raise ValueError(f"{member} is too large to upload.")
             with zf.open(member) as f:
                 return pd.read_csv(f)
 

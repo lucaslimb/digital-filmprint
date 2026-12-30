@@ -85,30 +85,35 @@ def _person_portraits(names, api_key):
     analyzer._save_cache()
 
 
-def build_journal(data):
+def build_journal(data, *, progress=None):
     """Aggregate once per period; quality is the mean of available personal ratings."""
     profile = analyzer.get_profile_info(data)
+    public_profile = "scraper_films" in data
     watched = data["watched"].reset_index(drop=True)
     analyzer._load_cache()
     api_key = analyzer.get_tmdb_api_key()
     if api_key:
-        metas = analyzer._enrich(watched, api_key)
+        metas = analyzer._enrich(watched, api_key, progress=progress or print)
     else:
         metas = []
         for _, row in watched.iterrows():
             year = int(row["Year"]) if pd.notna(row.get("Year")) else None
             metas.append(analyzer._cache.get(f"{row['Name']}|||{year}") or {})
+    if progress:
+        progress("Loading film credits and release dates…")
     crew_data.fill_credits(watched, metas, api_key)
     release_data.fill_theatrical_dates(watched, metas, api_key)
     ratings = {_key(r): _number(r.get("Rating")) for _, r in data["ratings"].iterrows()}
+    scraper_films = {_key(r): r for _, r in data.get("scraper_films", pd.DataFrame()).iterrows()}
     films = {}
     for (_, row), meta in zip(watched.iterrows(), metas):
         meta = meta or {}
         year = int(row["Year"]) if pd.notna(row.get("Year")) else None
         runtime = meta.get("runtime")
+        scraper_poster = scraper_films.get(_key(row), {}).get("Poster")
         films[_key(row)] = {
             "name": str(row["Name"]), "year": year, "rating": ratings.get(_key(row)),
-            "poster": _poster(meta), "popularity": meta.get("popularity"), "tmdb_rating": meta.get("vote_average") if (meta.get("vote_count") or 0) > 0 else None, "theatrical_date": meta.get("theatrical_date"), "directors": meta.get("directors") or [],
+            "poster": _poster(meta) or (scraper_poster if pd.notna(scraper_poster) else None), "popularity": meta.get("popularity"), "tmdb_rating": meta.get("vote_average") if (meta.get("vote_count") or 0) > 0 else None, "theatrical_date": meta.get("theatrical_date"), "directors": meta.get("directors") or [],
             "cast": meta.get("cast") or [], "genres": meta.get("genres") or [],
             "countries": meta.get("countries") or [], "runtime": runtime,
             "cast_genders": meta.get("cast_genders") or [], "crew_roles": meta.get("crew_roles") or {},
@@ -120,6 +125,8 @@ def build_journal(data):
         if meta:
             code = meta.get("original_language")
             films[_key(row)]["language"] = languages.get(code, code) if code and code != "xx" else None
+    if progress:
+        progress("Loading people and filmographies…")
     _person_portraits({name for film in films.values() for name in film["directors"]}, api_key)
     filmography_data.fill_filmographies({name for film in films.values() for name in film["directors"]}, api_key)
     films_by_identity = {_identity(film_to_row): films[_key(film_to_row)]
@@ -128,7 +135,14 @@ def build_journal(data):
     diary["_date"] = pd.to_datetime(diary["Watched Date"], errors="coerce")
     years = sorted({int(d.year) for d in diary["_date"].dropna()}, reverse=True)
     favorite_raw = str(data["profile"].iloc[0].get("Favorite Films", ""))
-    favorites = [films[u.strip()] for u in favorite_raw.split(",") if u.strip() in films]
+    favorites = []
+    for uri in (u.strip() for u in favorite_raw.split(",")):
+        if uri in films:
+            favorites.append(films[uri])
+        elif uri in scraper_films:
+            row = scraper_films[uri]
+            favorites.append({"name": row["Name"], "year": int(row["Year"]) if pd.notna(row["Year"]) else None,
+                              "poster": row["Poster"] if pd.notna(row["Poster"]) else None})
     if not favorites:
         favorites = sorted((f for f in films.values() if f["poster"]), key=lambda f: f["rating"] or 0, reverse=True)[:4]
     groups = [
@@ -371,8 +385,8 @@ def build_journal(data):
                            "logs": len(events), "charts": charts, "profile_details": profile_details,
                            "cast_gender": dict(gender_counts),
                            "reviews": profile["total_reviews"] if period == "all" else int((pd.to_datetime(data["reviews"]["Date"], errors="coerce").dt.year == int(period)).sum()),
-                           "likes": len(data["liked_films"]) if period == "all" else int((pd.to_datetime(data["liked_films"]["Date"], errors="coerce").dt.year == int(period)).sum()),
-                           "watchlist": len(data["watchlist"]) if period == "all" else int((pd.to_datetime(data["watchlist"]["Date"], errors="coerce").dt.year == int(period)).sum()),
+                           "likes": len(data["liked_films"]) if period == "all" else None if public_profile else int((pd.to_datetime(data["liked_films"]["Date"], errors="coerce").dt.year == int(period)).sum()),
+                           "watchlist": len(data["watchlist"]) if period == "all" else None if public_profile else int((pd.to_datetime(data["watchlist"]["Date"], errors="coerce").dt.year == int(period)).sum()),
                            "rewatches": int(d["Rewatch"].astype(str).str.lower().str.strip().eq("yes").sum())}
     # Fetch portraits for the default entries chart and the leading rating
     # results at each available threshold. Less common performers use initials
@@ -398,12 +412,14 @@ def build_journal(data):
                 path = analyzer._cache.get("person|||" + row["label"])
                 if isinstance(path, str) and path.startswith("/"):
                     row["person_image"] = f"{analyzer.TMDB_IMG_BASE}w500{path}"
-    return {"profile": profile, "favorites": favorites[:4], "groups": groups, "periods": periods,
+    return {"profile": profile, "favorites": favorites[:4], "groups": groups, "periods": periods, "public_profile": public_profile,
             "geography": country_data.geography()}
 
 
-def generate_journal(data):
-    payload = build_journal(data)
+def generate_journal(data, *, progress=None):
+    payload = build_journal(data, progress=progress)
+    if progress:
+        progress("Rendering the journal…")
     template = Path(__file__).with_name("journal.html").read_text(encoding="utf-8")
     # Escape HTML delimiters so profile and film names cannot end the data script.
     encoded = json.dumps(payload, ensure_ascii=False, allow_nan=False).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")

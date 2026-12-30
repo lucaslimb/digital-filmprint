@@ -5,11 +5,14 @@ Reads Letterboxd export data, runs all analysis via analyzer.py, and writes
 a self-contained HTML dashboard to report.html.
 """
 
+import argparse
 import json
-import sys
+import os
 from pathlib import Path
+from zipfile import BadZipFile
 
-from .analyzer import load_data, get_all_stats
+from .analyzer import get_all_stats
+from .letterboxd_input import load_export, load_member
 
 
 # ── Helpers ─────────────────────────────────────────────────────────────────────
@@ -1923,24 +1926,39 @@ def generate_html(stats: dict) -> str:
 # ── Entry point ──────────────────────────────────────────────────────────────────
 
 def main() -> None:
-    _root = Path(__file__).parent.parent
-    if len(sys.argv) > 1:
-        zip_path = Path(sys.argv[1])
-    else:
-        candidates = sorted((_root / "data").glob("*.zip"))
-        if not candidates:
-            print("Error: no .zip file provided and none found in data/.", file=sys.stderr)
-            sys.exit(1)
-        zip_path = candidates[0]
+    root = Path(__file__).parent.parent
+    parser = argparse.ArgumentParser(description="Build a Digital Filmprint journal.")
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("export", nargs="?", type=Path, help="Letterboxd export ZIP or film CSV")
+    source.add_argument("--username", help="import a public Letterboxd profile")
+    source.add_argument("--menu", action="store_true", help="serve the local browser menu")
+    parser.add_argument("--port", type=int, default=8765, help="local menu port (default 8765)")
+    parser.add_argument("--scraper-url", default=os.environ.get("LETTERBOXD_SCRAPER_URL"),
+                        help="optional external Scraper API URL (default: bundled scraper)")
+    args = parser.parse_args()
+    if args.menu:
+        from .input_menu import serve_menu
+        serve_menu(args.port, args.scraper_url)
+        return
 
-    print(f"Loading CSV data from {zip_path.name}...")
-    data = load_data(zip_path)
+    try:
+        if args.username is not None:
+            print(f"Loading public Letterboxd data for {args.username}...", flush=True)
+            data = load_member(args.username, args.scraper_url)
+        else:
+            export = args.export or next(iter(sorted((root / "data").glob("*.zip"))), None)
+            if export is None:
+                parser.error("Provide an export file, put a ZIP in data/, or use --menu.")
+            print(f"Loading data from {export.name}...", flush=True)
+            data = load_export(export, export.name)
+    except (OSError, ValueError, KeyError, BadZipFile) as exc:
+        parser.exit(1, f"Could not load Letterboxd data. {exc}\n")
 
     from .filmprint import generate_journal
     print("Building film journal...")
     html = generate_journal(data)
 
-    out = _root / "output" / "report.html"
+    out = root / "output" / "report.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")
     print(f"\nReport saved: {out.resolve()}")

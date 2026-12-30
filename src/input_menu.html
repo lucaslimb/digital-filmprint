@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Digital Filmprint</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#131413;color:#f2efe7}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;align-items:center;padding:clamp(24px,6vw,88px)}
+main{width:min(100%,900px);margin:auto}
+h1,h2{font-family:Georgia,serif;font-weight:normal;margin:0}
+h1{font-size:clamp(48px,10vw,112px);line-height:.98;letter-spacing:-.065em}
+h2{font-size:32px;line-height:1.05}
+.lede{color:#bdbbb0;margin:20px 0 38px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+form{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:clamp(22px,4vw,36px);background:#1c1e1b;border:1px solid #484b42;border-radius:6px}
+form p{color:#bdbbb0;line-height:1.5;margin:0 0 5px}
+label{margin-top:auto;font-size:.9rem}
+input{width:100%;min-width:0;font:inherit;padding:10px;background:#131413;color:inherit;border:1px solid #777b6d;border-radius:4px}
+input::file-selector-button{font:inherit;margin-right:8px}
+button{background:#dddfb1;color:#1b2114;border:0;border-radius:4px;padding:11px 16px;font:600 .94rem system-ui;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:2px solid #e9efaa;outline-offset:4px}
+#status{min-height:1.5em;margin-top:20px;color:#e9efaa}
+#status[data-error]{color:#ffb5a2}
+@media(max-width:680px){.choices{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-hosted="false">
+<main>
+  <h1>Digital Filmprint</h1>
+  <p class="lede">Choose a Letterboxd source for your film journal.</p>
+  <div class="choices">
+    <form id="member">
+      <h2>Letterboxd profile</h2>
+      <p>Import public films, diary entries, reviews, likes and watchlist. Large diaries can take a few minutes.</p>
+      <label for="username">Letterboxd username</label>
+      <input id="username" name="username" type="text" placeholder="e.g. dave" required maxlength="31" autocapitalize="none" spellcheck="false">
+      <button type="submit">Import profile</button>
+    </form>
+    <form id="file">
+      <h2>Letterboxd export</h2>
+      <p>Upload an export ZIP for the full journal, or a single film CSV for a report from that file.<span id="hosted-limit" hidden> Files up to 4 MiB.</span></p>
+      <label for="export">CSV or ZIP file</label>
+      <input id="export" type="file" accept=".csv,.zip" required>
+      <button type="submit">Analyze file</button>
+    </form>
+  </div>
+  <p id="status" role="status"></p>
+</main>
+<script>
+const statusLine = document.getElementById('status');
+const buttons = document.querySelectorAll('button');
+const hosted = document.body.dataset.hosted === 'true';
+const pendingJobKey = 'filmprint-pending-job';
+document.getElementById('hosted-limit').hidden = !hosted;
+
+async function whileBuilding(message, work) {
+  buttons.forEach(button => button.disabled = true);
+  delete statusLine.dataset.error;
+  statusLine.textContent = message;
+  try {
+    await work();
+  } catch (error) {
+    statusLine.dataset.error = '';
+    statusLine.textContent = error.message;
+  } finally {
+    buttons.forEach(button => button.disabled = false);
+  }
+}
+
+async function fetchResult(url, options) {
+  const response = await fetch(url, options);
+  if (response.ok) return response;
+  if (response.status === 413) throw new Error('The file is larger than this site accepts.');
+  const body = await response.text();
+  let detail;
+  try { detail = JSON.parse(body).detail; } catch {}
+  const plainText = response.headers.get('Content-Type')?.startsWith('text/plain');
+  const message = typeof detail === 'string' ? detail : (plainText ? body : 'The journal request could not be completed.');
+  throw Object.assign(new Error(message), {status: response.status});
+}
+
+function openReport(url) {
+  statusLine.textContent = 'Opening your journal…';
+  window.location.assign(url);
+}
+
+function buildReport(url, body, message) {
+  return whileBuilding(message, async () => {
+    const response = await fetchResult(url, {method: 'POST', body, headers: {Accept: 'application/x-ndjson'}});
+    let pending = '';
+    const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+    try {
+      while (true) {
+        const {value, done} = await reader.read();
+        if (done) throw new Error('The journal request ended before the report was ready.');
+        pending += value;
+        const lines = pending.split('\n');
+        pending = lines.pop();
+        for (const line of lines) {
+          const event = JSON.parse(line);
+          if (event.error) throw new Error(event.error);
+          if (event.progress) statusLine.textContent = event.progress;
+          if (event.report) {
+            openReport(event.report);
+            return;
+          }
+        }
+      }
+    } finally {
+      reader.releaseLock();
+    }
+  });
+}
+
+async function watchJob(job) {
+  let errors = 0;
+  while (true) {
+    let state;
+    try {
+      state = await (await fetchResult('/api/jobs/' + encodeURIComponent(job))).json();
+      errors = 0;
+    } catch (error) {
+      if (error.status >= 400 && error.status < 500) {
+        sessionStorage.removeItem(pendingJobKey);
+        throw error;
+      }
+      if (++errors === 4) throw new Error('Could not check the import. Refresh this page to resume.');
+      statusLine.textContent = 'Reconnecting to the profile import…';
+      await new Promise(resolve => setTimeout(resolve, 4000));
+      continue;
+    }
+    statusLine.textContent = state.message;
+    if (state.status === 'ready' || state.status === 'failed') {
+      sessionStorage.removeItem(pendingJobKey);
+      if (state.status === 'ready') return openReport(state.report);
+      throw new Error(state.message);
+    }
+    await new Promise(resolve => setTimeout(resolve, 4000));
+  }
+}
+
+document.getElementById('member').addEventListener('submit', event => {
+  event.preventDefault();
+  const username = document.getElementById('username').value.trim();
+  if (!hosted) return buildReport('/member', username, 'Importing profile and building your journal…');
+  return whileBuilding('Starting your profile import…', async () => {
+    const response = await fetchResult('/api/jobs', {
+      method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({username})
+    });
+    const {job} = await response.json();
+    sessionStorage.setItem(pendingJobKey, job);
+    await watchJob(job);
+  });
+});
+document.getElementById('file').addEventListener('submit', event => {
+  event.preventDefault();
+  const file = document.getElementById('export').files[0];
+  if (hosted && file.size > 4 * 1024 * 1024) {
+    statusLine.dataset.error = '';
+    statusLine.textContent = 'Choose a file up to 4 MiB.';
+    return;
+  }
+  const endpoint = hosted ? '/api/uploads?' : '/file?';
+  buildReport(endpoint + new URLSearchParams({name: file.name}), file, 'Analyzing your export and building your journal…');
+});
+
+if (hosted && sessionStorage.getItem(pendingJobKey)) {
+  whileBuilding('Checking your profile import…', () => watchJob(sessionStorage.getItem(pendingJobKey)));
+}
+</script>
+</body>
+</html>

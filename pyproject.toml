@@ -1,0 +1,24 @@
+[project]
+name = "digital-filmprint"
+version = "0.1.0"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "anyio==4.17.0",
+    "beautifulsoup4==4.15.0",
+    "certifi==2026.11.20",
+    "curl_cffi==0.18.0",
+    "fastapi==0.170.8",
+    "lxml==6.2.1",
+    "numpy==2.4.3",
+    "pandas==3.0.1",
+    "python-dotenv==1.2.5",
+    "requests==2.32.5",
+    "upstash-redis==1.10.0",
+    "vercel==0.13.8",
+]
+
+[tool.vercel]
+entrypoint = "app:app"
+
+[[tool.vercel.subscribers]]
+entrypoint = "src.web_worker"

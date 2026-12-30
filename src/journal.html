@@ -653,7 +653,7 @@ function hero(){
   else fig.append(el('div','poster-placeholder',f.name));
   const cap=el('figcaption',null,f.name);if(f.year)cap.append(el('small',null,f.year));fig.append(cap);grid.append(fig);
  }
- if(!DATA.favorites.length)grid.append(el('p',null,'No favorite films in this export.'));
+ if(!DATA.favorites.length)grid.append(el('p',null,'No favorite films available.'));
  art.append(grid);
  const people=el('div','people-grid');people.id='peopleGrid';art.append(people);s.append(art);return s;
 }
@@ -672,7 +672,10 @@ function renderStats(){
   review.append(el('div','figure-label','Latest review'),el('p','review-quote','“'+r.text+'”'),
    el('div','review-film',r.name+(r.year?' · '+r.year:'')+(r.rating!==null?' · '+formatRating(r.rating)+' ★':'')));
  }
- $('heroExtra').textContent=[p.rewatches+' rewatches',p.likes+' liked',p.watchlist+' on watchlist'].join(' · ');
+ const activity=[p.rewatches+' rewatches'];
+ if(p.likes!==null)activity.push(p.likes+' liked');
+ if(p.watchlist!==null)activity.push(p.watchlist+' on watchlist');
+ $('heroExtra').textContent=activity.join(' · ');
  const people=$('peopleGrid');people.replaceChildren();
  for(const [role,person] of [['Director',details.director],['Actor',details.actor]]){
   const card=el('div','person-card');
@@ -1128,7 +1131,7 @@ function renderWatchlist(area){
  for(const r of rows){const row=el('div','aging-row'),label=el('div','timeline-label');label.append(el('span',null,r.name),el('strong',null,r.days+' days'));
   const track=el('div','streak-track'),bar=el('i');bar.style.width=(r.days/max*100)+'%';track.append(bar);
   row.append(label,track,el('small',null,'Added '+readableDate(r.added)));section.append(row)}
- if(!rows.length)section.append(el('p','empty','No watchlist entries in this period.'));
+ if(!rows.length)section.append(el('p','empty',DATA.public_profile?'Watchlist dates are available with a Letterboxd export.':'No watchlist entries in this period.'));
 }
 function renderSurprises(area){
  const data=DATA.periods[period].extras.surprises,section=el('section','surprise-chart');area.append(section);
